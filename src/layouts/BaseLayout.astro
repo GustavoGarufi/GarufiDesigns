@@ -18,8 +18,8 @@ const { title, description } = Astro.props;
     <meta name="description" content={description} />
     <meta name="author" content="Gustavo Garufi" />
     <link rel="canonical" href="https://www.garufidesigns.com/" />
-    <link rel="icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico?v=anybody" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=anybody" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content="https://www.garufidesigns.com/" />
@@ -31,9 +31,19 @@ const { title, description } = Astro.props;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@500;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anybody:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script is:inline>
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("line-reveal");
+        window.setTimeout(() => {
+          if (!document.documentElement.classList.contains("line-ready")) {
+            document.documentElement.classList.remove("line-reveal");
+          }
+        }, 2500);
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

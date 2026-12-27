@@ -6,6 +6,18 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   title="Gustavo Garufi — Full-Stack Software Developer"
   description="Full-stack software developer working across PHP, Laravel, JavaScript, Python, and Unity XR. Available for remote employment and freelance contracts."
 >
+  <svg class="site-string" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="string-colour" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#c9a27a"></stop>
+        <stop offset="0.45" stop-color="#e7eef1"></stop>
+        <stop offset="1" stop-color="#5f97aa"></stop>
+      </linearGradient>
+    </defs>
+    <path class="site-string-glow"></path>
+    <path class="site-string-core"></path>
+  </svg>
+
   <header class="site-header">
     <a class="wordmark" href="/">Garufi Designs</a>
     <button
@@ -18,118 +30,516 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </button>
     <nav id="site-nav" class="site-nav" aria-label="Primary">
       <a href="#work">Work</a>
+      <a href="#services">Services</a>
       <a href="#scratch">Scratch</a>
-      <a href="#career">Career</a>
+      <a href="#career">Experience</a>
       <a href="#contact">Contact</a>
+      <a class="nav-cv" href="/cv/gustavo-garufi-cv.pdf" download="Gustavo-Garufi-CV.pdf">Download CV</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-plane hero-plane-a" aria-hidden="true"></div>
-      <div class="hero-plane hero-plane-b" aria-hidden="true"></div>
-      <div class="hero-plane hero-plane-c" aria-hidden="true"></div>
+      <div class="hero-copyblock">
+        <p class="hero-kicker">Independent software studio</p>
+        <h1 id="hero-title" class="hero-brand">
+          <span>Garufi</span>
+          <span>Designs</span>
+        </h1>
+        <p class="hero-lead">Building software for the web and beyond.</p>
+        <p class="hero-copy">
+          Custom web applications, business automation, API integrations and
+          immersive digital experiences.
+        </p>
+        <div class="hero-actions">
+          <a class="hero-cta hero-cta-primary" href="#contact">Discuss a project</a>
+          <a class="hero-cta hero-cta-secondary" href="#work">Explore my work</a>
+        </div>
+      </div>
 
-      <p class="hero-kicker">Garufi Designs · Independent software practice</p>
-      <h1 id="hero-title" class="hero-name">
-        <span class="line-a">Gustavo</span>
-        <span class="line-b">Garufi</span>
-      </h1>
-      <p class="hero-role">Full-Stack Software Developer</p>
-      <p class="hero-copy">
-        PHP, Laravel, JavaScript and Python. Web applications, APIs and
-        automation, with independent Unity and XR development.
-      </p>
-      <dl class="hero-meta">
-        <div>
-          <dt>Availability</dt>
-          <dd>Full-time, freelance, remote-first</dd>
+      <div class="hero-collage">
+        <div class="hero-slot hero-slot-logo">
+          <figure
+            class="hero-layer hero-layer-logo"
+            data-card="logo"
+            tabindex="0"
+            role="button"
+            aria-haspopup="dialog"
+            aria-label="Open Scratch logo"
+          >
+            <img
+              src="/scratch/logo.jpg"
+              alt="Scratch logo made from lettered balls on a pool table"
+              width="1920"
+              height="1280"
+            />
+            <figcaption>Scratch · logo</figcaption>
+          </figure>
         </div>
-        <div>
-          <dt>Based across</dt>
-          <dd>Italy and Malta</dd>
+        <div class="hero-slot hero-slot-jump">
+          <figure
+            class="hero-layer hero-layer-jump"
+            data-card="jump"
+            tabindex="0"
+            role="button"
+            aria-haspopup="dialog"
+            aria-label="Open Scratch jump shot"
+          >
+            <img
+              src="/scratch/jump-shot.jpg"
+              alt="Scratch jump shot with a tracked hand, cue line, and raised cue ball"
+              width="1920"
+              height="1280"
+            />
+            <figcaption>Scratch · jump shot</figcaption>
+          </figure>
         </div>
-      </dl>
+        <div class="hero-slot hero-slot-interface">
+          <div
+            class="hero-layer hero-interface"
+            data-card="interface"
+            tabindex="0"
+            role="button"
+            aria-haspopup="dialog"
+            aria-label="Open studio stack"
+          >
+            <p>Studio stack</p>
+            <ul>
+              <li>Web applications</li>
+              <li>API integrations</li>
+              <li>Business automation</li>
+              <li>Unity XR</li>
+            </ul>
+          </div>
+        </div>
+        <div class="hero-slot hero-slot-portrait">
+          <figure
+            class="hero-layer hero-portrait"
+            data-card="portrait"
+            tabindex="0"
+            role="button"
+            aria-haspopup="dialog"
+            aria-label="Open portrait of Gustavo Garufi"
+          >
+            <img
+              src="/portrait/gustavo.jpg"
+              alt="Gustavo Garufi, founder of Garufi Designs"
+              width="580"
+              height="740"
+            />
+          </figure>
+        </div>
+      </div>
+
+      <div class="hero-founder">
+        <p class="hero-founder-name">
+          <span class="hero-founder-person">Gustavo Garufi</span>
+          <span class="hero-founder-role"> — Founder &amp; Software Developer</span>
+        </p>
+        <p>
+          Over seven years of commercial software development experience,
+          spanning full-stack applications, automation and independent XR
+          development.
+        </p>
+        <p>
+          Available for freelance projects, ongoing contracts and remote
+          software engineering roles.
+        </p>
+      </div>
+      <p class="hero-location">Malta · Italy · Remote collaboration</p>
     </section>
 
     <section id="work" class="work" aria-labelledby="work-title">
       <div class="work-intro">
-        <p class="section-kicker">Selected work</p>
-        <h2 id="work-title">Projects that assemble as you scroll.</h2>
+        <p class="section-kicker">Selected Work &amp; Technical Expertise</p>
+        <h2 id="work-title">The projects behind the practice.</h2>
         <p>
-          Case-study pages will follow. These panels use labelled placeholders
-          until authentic screenshots and footage are supplied.
+          Independent XR work sits beside commercial full-stack delivery and
+          automation. Client systems stay private, so those panels use original
+          technical illustrations.
         </p>
       </div>
 
       <article class="work-panel work-panel-1">
         <p class="panel-index">01</p>
         <h3>Scratch</h3>
-        <p>Independent VR billiards for Meta Quest. In active development.</p>
-        <div class="placeholder" role="img" aria-label="Placeholder for Scratch gameplay still">
-          <span>Placeholder</span>
-          <strong>Scratch gameplay still</strong>
-        </div>
+        <p>Independent VR billiards for Meta Quest, combining physics-driven play with roguelike progression.</p>
+        <figure class="work-trailer" data-trailer>
+          <div class="trailer-stage">
+            <div data-trailer-mount></div>
+            <button class="trailer-poster" type="button" data-trailer-poster aria-label="Play Scratch trailer">
+              <img
+                src="https://i.ytimg.com/vi/D-BMnLVRW3c/hqdefault.jpg"
+                alt=""
+                width="480"
+                height="360"
+              />
+              <span class="trailer-play">Play trailer</span>
+            </button>
+            <button class="trailer-hit" type="button" data-trailer-hit hidden aria-label="Pause trailer"></button>
+            <button class="trailer-resume" type="button" data-trailer-resume hidden aria-label="Play trailer">
+              <span class="trailer-play">Play trailer</span>
+            </button>
+            <div class="trailer-controls" data-trailer-controls hidden>
+              <button class="trailer-icon" type="button" data-trailer-toggle aria-label="Play trailer">
+                <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M4.2 2.6v10.8L13.4 8 4.2 2.6z"></path>
+                </svg>
+                <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M4 3h2.6v10H4zm5.4 0H12v10H9.4z"></path>
+                </svg>
+              </button>
+              <input
+                class="trailer-seek"
+                data-trailer-seek
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+                aria-label="Trailer progress"
+              />
+              <span data-trailer-time>0:00 / 0:00</span>
+              <button class="trailer-icon" type="button" data-trailer-mute aria-label="Mute trailer">
+                <svg class="icon-sound" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M2.4 6.1h2.3L8 3.4v9.2L4.7 9.9H2.4V6.1z"></path>
+                  <path d="M9.7 6.5a2.4 2.4 0 0 1 0 3"></path>
+                  <path d="M11.2 4.4a4.4 4.4 0 0 1 0 7.2"></path>
+                </svg>
+                <svg class="icon-muted" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M2.4 6.1h2.3L8 3.4v9.2L4.7 9.9H2.4V6.1z"></path>
+                  <path d="M10.2 6.1 13.4 9.9M13.4 6.1 10.2 9.9"></path>
+                </svg>
+              </button>
+              <button class="trailer-icon" type="button" data-trailer-full aria-label="Play trailer fullscreen">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <figcaption class="trailer-title">Scratch | Mixed Reality Pool Roguelike</figcaption>
+        </figure>
       </article>
 
       <article class="work-panel work-panel-2">
         <p class="panel-index">02</p>
         <h3>Commercial full-stack work</h3>
-        <p>WordPress platforms, APIs, and application development for distributed teams.</p>
-        <div class="placeholder" role="img" aria-label="Placeholder for commercial project still">
-          <span>Placeholder</span>
-          <strong>Approved commercial still</strong>
-        </div>
+        <p>Custom web platforms, Laravel applications, API integrations and legacy software modernization.</p>
+        <figure class="work-viz" data-viz="stack">
+          <svg viewBox="0 0 420 262" role="img" aria-label="Conceptual illustration of a frontend, REST API, application logic, and database assembling into one application">
+            <rect class="viz-ground" x="0" y="0" width="420" height="262"></rect>
+            <g class="viz-grid" aria-hidden="true">
+              <path d="M28 24 H392 M28 72 H392 M28 120 H392 M28 168 H392 M28 216 H392"></path>
+              <path d="M52 16 V246 M126 16 V246 M210 16 V246 M294 16 V246 M368 16 V246"></path>
+            </g>
+            <g class="stack-part stack-ui">
+              <rect class="viz-plate" x="78" y="18" width="264" height="52" rx="3"></rect>
+              <circle class="stack-node" cx="94" cy="32" r="3.2"></circle>
+              <circle class="stack-node" cx="106" cy="32" r="3.2"></circle>
+              <circle class="stack-node" cx="118" cy="32" r="3.2"></circle>
+              <rect class="viz-chip" x="92" y="42" width="72" height="16" rx="2"></rect>
+              <rect class="viz-chip" x="172" y="42" width="92" height="16" rx="2"></rect>
+              <rect class="viz-chip viz-chip-water" x="272" y="42" width="54" height="16" rx="2"></rect>
+              <text class="viz-label" x="86" y="14">Frontend</text>
+            </g>
+            <g class="stack-part stack-api">
+              <rect class="viz-plate" x="98" y="86" width="224" height="40" rx="3"></rect>
+              <circle class="stack-node" cx="128" cy="106" r="6"></circle>
+              <circle class="stack-node" cx="210" cy="106" r="6"></circle>
+              <circle class="stack-node" cx="292" cy="106" r="6"></circle>
+              <path class="viz-wire" d="M134 106 H204 M216 106 H286"></path>
+              <text class="viz-label" x="106" y="82">REST API</text>
+            </g>
+            <g class="stack-part stack-svc">
+              <rect class="viz-plate" x="70" y="138" width="128" height="38" rx="3"></rect>
+              <rect class="viz-plate" x="222" y="138" width="128" height="38" rx="3"></rect>
+              <rect class="viz-chip" x="84" y="151" width="46" height="12" rx="2"></rect>
+              <rect class="viz-chip viz-chip-water" x="236" y="151" width="58" height="12" rx="2"></rect>
+              <text class="viz-label viz-label-center" x="210" y="134">Application logic</text>
+            </g>
+            <g class="stack-part stack-db">
+              <ellipse class="viz-plate" cx="210" cy="220" rx="54" ry="12"></ellipse>
+              <path class="viz-plate" d="M156 204 v16 c0 6.6 24.2 12 54 12 s54-5.4 54-12 v-16"></path>
+              <ellipse class="viz-rim" cx="210" cy="204" rx="54" ry="12"></ellipse>
+              <text class="viz-label" x="210" y="250" text-anchor="middle">Database</text>
+            </g>
+            <path class="stack-link" d="M210 70 V86"></path>
+            <path class="stack-link" d="M128 126 V138"></path>
+            <path class="stack-link" d="M292 126 V138"></path>
+            <path class="stack-link" d="M134 176 V212 H156"></path>
+            <path class="stack-link" d="M286 176 V212 H264"></path>
+          </svg>
+          <p class="viz-tech">PHP · Laravel · WordPress · JavaScript · REST APIs · MariaDB</p>
+          <figcaption>Conceptual illustration of full-stack application architecture.</figcaption>
+        </figure>
       </article>
 
       <article class="work-panel work-panel-3">
         <p class="panel-index">03</p>
         <h3>Business automation</h3>
-        <p>Internal reporting, data processing, and guarded operational tooling.</p>
-        <div class="placeholder" role="img" aria-label="Placeholder for automation architecture diagram">
-          <span>Placeholder</span>
-          <strong>Sanitized architecture diagram</strong>
-        </div>
+        <p>Automated data collection, validation, scheduled processing, reporting and reversible data operations.</p>
+        <figure class="work-viz" data-viz="pipeline">
+          <svg viewBox="0 0 420 248" role="img" aria-label="Conceptual data pipeline with synthetic records moving through ingestion, validation, processing, storage, and reporting">
+            <rect class="viz-ground" x="0" y="0" width="420" height="248"></rect>
+            <g class="viz-grid" aria-hidden="true">
+              <path d="M24 28 H396 M24 84 H396 M24 140 H396 M24 196 H396"></path>
+              <path d="M48 16 V232 M140 16 V232 M232 16 V232 M324 16 V232"></path>
+            </g>
+            <path class="pipe-route" d="M67 78 V96 H353 V148 H130 V197 H290"></path>
+            <path class="pipe-stub" d="M210 78 V96 M353 78 V96 M118 197 H130 M302 197 H290"></path>
+            <g class="pipe-stage" data-stage="ingest">
+              <rect x="16" y="24" width="102" height="54" rx="3"></rect>
+              <text x="67" y="48">Ingest</text>
+              <text class="pipe-meta" x="67" y="64">APIs / Files</text>
+            </g>
+            <g class="pipe-stage" data-stage="validate">
+              <rect x="159" y="24" width="102" height="54" rx="3"></rect>
+              <text x="210" y="48">Validate</text>
+              <text class="pipe-meta" x="210" y="64">Schema checks</text>
+            </g>
+            <g class="pipe-stage" data-stage="process">
+              <rect x="302" y="24" width="102" height="54" rx="3"></rect>
+              <text x="353" y="48">Process</text>
+              <text class="pipe-meta" x="353" y="64">Background jobs</text>
+            </g>
+            <g class="pipe-stage" data-stage="store">
+              <rect x="16" y="170" width="102" height="54" rx="3"></rect>
+              <text x="67" y="194">Store</text>
+              <text class="pipe-meta" x="67" y="210">Database</text>
+            </g>
+            <g class="pipe-stage" data-stage="report">
+              <rect x="302" y="170" width="110" height="54" rx="3"></rect>
+              <text x="357" y="194">Report</text>
+              <text class="pipe-meta" x="357" y="210">Dashboards / Alerts</text>
+            </g>
+            <g class="pipe-packet">
+              <rect x="-11" y="-8" width="22" height="16" rx="2"></rect>
+              <text y="3">14</text>
+            </g>
+            <g class="pipe-packet pipe-packet-b">
+              <rect x="-11" y="-8" width="22" height="16" rx="2"></rect>
+              <text y="3">OK</text>
+            </g>
+            <g class="pipe-packet pipe-packet-c">
+              <rect x="-13" y="-8" width="26" height="16" rx="2"></rect>
+              <text y="3">Σ</text>
+            </g>
+            <g class="pipe-packet pipe-packet-d">
+              <rect x="-12" y="-8" width="24" height="16" rx="2"></rect>
+              <text y="3">R2</text>
+            </g>
+          </svg>
+          <p class="viz-tech">Python · Laravel · OpenAPI · SQL · Docker · CI/CD · Automated Testing</p>
+          <p class="pipe-readout">Synthetic demo · batch 07 · 24 rows · 0 checks · 0 written</p>
+          <figcaption>Illustrative data-processing workflow using synthetic data.</figcaption>
+        </figure>
       </article>
     </section>
 
     <section id="scratch" class="scratch" aria-labelledby="scratch-title">
       <div class="scratch-copy">
-        <p class="section-kicker">Independent XR</p>
-        <h2 id="scratch-title">Scratch is being built in public view, not as a released product.</h2>
+        <p class="section-kicker">Independent game &amp; XR development</p>
+        <h2 id="scratch-title">Scratch. Billiards, reimagined for virtual reality.</h2>
         <p>
-          Hand tracking, billiards physics, multiplayer, and procedural tables.
-          Footage will replace these layered frames.
+          Scratch is an independently developed VR billiards game for Meta Quest,
+          combining physics-driven gameplay with roguelike progression,
+          competitive multiplayer, puzzles and creative experimentation.
         </p>
+        <p>
+          Designed from the ground up around controller-free hand tracking, the
+          game explores how traditional billiards can evolve into an experience
+          unique to virtual reality. Players can progress through increasingly
+          challenging encounters, experiment with game-changing modifiers,
+          compete against friends and AI opponents, or design their own custom
+          challenges.
+        </p>
+        <p>
+          As a solo developer, I am responsible for the complete development
+          lifecycle, from game design and interaction systems to physics
+          simulation, multiplayer networking and procedural table geometry.
+        </p>
+        <p>
+          Built in Unity and C#, Scratch is an ongoing exploration of immersive
+          software development, with its first playable version submitted to a
+          Meta VR developer competition in November 2026.
+        </p>
+        <p class="scratch-status">Currently in active development.</p>
       </div>
       <div class="scratch-stack">
-        <div class="scratch-layer scratch-layer-1">Placeholder · table geometry</div>
-        <div class="scratch-layer scratch-layer-2">Placeholder · headset capture</div>
-        <div class="scratch-layer scratch-layer-3">Placeholder · cue interaction</div>
+        <figure
+          class="scratch-layer scratch-layer-1"
+          data-card="hands"
+          tabindex="0"
+          role="button"
+          aria-haspopup="dialog"
+          aria-label="Open Scratch hand tracking"
+        >
+          <img
+            src="/scratch/hand-tracking.jpg"
+            alt="Tracked hand reaching toward the cue ball on a Scratch table"
+            width="1920"
+            height="1280"
+          />
+          <figcaption>Hand tracking</figcaption>
+        </figure>
+        <figure
+          class="scratch-layer scratch-layer-2"
+          data-card="rogue"
+          tabindex="0"
+          role="button"
+          aria-haspopup="dialog"
+          aria-label="Open Scratch roguelike upgrades"
+        >
+          <img
+            src="/scratch/roguelike.jpg"
+            alt="Scratch trading card bar with Lucky Seven, Double Trouble, and Golden Hour upgrades"
+            width="1920"
+            height="1280"
+          />
+          <figcaption>Roguelike upgrades</figcaption>
+        </figure>
+        <figure
+          class="scratch-layer scratch-layer-3"
+          data-card="edit"
+          tabindex="0"
+          role="button"
+          aria-haspopup="dialog"
+          aria-label="Open Scratch level editing"
+        >
+          <img
+            src="/scratch/level-editing.jpg"
+            alt="Scratch level editor with a rail, balls, and a tracked hand placing a piece"
+            width="1920"
+            height="1280"
+          />
+          <figcaption>Level editing</figcaption>
+        </figure>
+        <figure
+          class="scratch-layer scratch-layer-4"
+          data-card="tables"
+          tabindex="0"
+          role="button"
+          aria-haspopup="dialog"
+          aria-label="Open Scratch table shapes and menus"
+        >
+          <img
+            src="/scratch/table-shapes.jpg"
+            alt="Scratch sandbox menu with table shapes and a three-pocket circular table"
+            width="1920"
+            height="1280"
+          />
+          <figcaption>Table shapes and menus</figcaption>
+        </figure>
       </div>
     </section>
 
     <section id="career" class="career" aria-labelledby="career-title">
       <p class="section-kicker">Career progression</p>
-      <h2 id="career-title">From freelance sites to full-stack delivery.</h2>
-      <ol class="career-list">
-        <li>
-          <span>2015–2019</span>
-          <strong>Freelance web design and development</strong>
-        </li>
-        <li>
-          <span>2019–2020</span>
-          <strong>WordPress development, Highlight Media Group</strong>
-        </li>
-        <li>
-          <span>2020–2026</span>
-          <strong>Software development, Finwiz</strong>
-        </li>
-        <li>
-          <span>2026–present</span>
-          <strong>Independent game and XR development</strong>
-        </li>
-      </ol>
+      <h2 id="career-title">From learning the craft to building my own products.</h2>
+      <div class="career-track">
+        <div class="career-timeline" aria-hidden="true">
+          <span class="career-timeline-fill"></span>
+        </div>
+        <ol class="career-list">
+          <li class="career-stage">
+            <p class="career-date">2015–2019</p>
+            <div class="career-body">
+              <h3>Freelance Web Design &amp; Development</h3>
+              <p>
+                My entry into the industry. Alongside my computer engineering
+                studies, I explored freelance marketplaces, submitted project
+                bids and participated in design competitions through platforms
+                such as 99designs.
+              </p>
+              <p>
+                This formative period was about experimentation, developing my
+                technical and creative foundations, understanding client
+                requirements and learning how to turn ideas into functional
+                websites.
+              </p>
+              <p class="career-tech">
+                <span>Technologies and competencies</span>
+                Web design, HTML, CSS, JavaScript, responsive design and
+                independent project delivery.
+              </p>
+            </div>
+          </li>
+          <li class="career-stage">
+            <p class="career-date">2019–2020</p>
+            <div class="career-body">
+              <h3>WordPress Developer, Highlight Media Group</h3>
+              <p>
+                My first experience within an established commercial development
+                team. I contributed to website migrations, custom WordPress
+                implementations and frontend improvements across international
+                affiliate brands.
+              </p>
+              <p>
+                This introduced me to collaborative development workflows,
+                production environments, commercial requirements and maintaining
+                established websites.
+              </p>
+              <p class="career-tech">
+                <span>Technologies and competencies</span>
+                PHP, WordPress, JavaScript, Sass, Git and collaborative
+                development.
+              </p>
+            </div>
+          </li>
+          <li class="career-stage">
+            <p class="career-date">2020–2026</p>
+            <div class="career-body">
+              <h3>Software Developer, Finwiz</h3>
+              <p>
+                Over six and a half years, my responsibilities evolved from
+                modernizing legacy ASP.NET websites and developing bespoke
+                WordPress themes and plugins to building API-driven
+                applications, integrating data services and developing
+                standalone business automation tools.
+              </p>
+              <p>
+                Working remotely within a distributed international team, I
+                developed increasing autonomy and project ownership. My later
+                work expanded into Laravel and Python application development,
+                automated data collection, background processing, database
+                management, containerized deployments and automated testing.
+              </p>
+              <p class="career-tech">
+                <span>Technologies and competencies</span>
+                PHP, WordPress, Laravel, Python, JavaScript, REST APIs, MariaDB,
+                Filament, Docker, GitHub Actions, CI/CD and automated testing.
+              </p>
+            </div>
+          </li>
+          <li class="career-stage">
+            <p class="career-date">October 2026–Present</p>
+            <div class="career-body">
+              <h3>Independent Game &amp; XR Developer, Garufi Designs</h3>
+              <p>
+                Developing Scratch, an ongoing solo indie game project exploring
+                the intersection of virtual reality, software engineering and
+                game design.
+              </p>
+              <p>
+                Responsible for the complete development lifecycle, including
+                software architecture, gameplay systems, hand-tracking
+                interactions, physics simulation, multiplayer networking,
+                procedural geometry, testing and device-level validation.
+              </p>
+              <p>
+                The initial playable version was developed in approximately five
+                weeks and submitted to a Meta VR developer competition in
+                November 2026. The project remains in active development.
+              </p>
+              <p class="career-tech">
+                <span>Technologies and competencies</span>
+                C#, Unity, OpenXR, Meta Quest, multiplayer networking, game
+                physics, procedural geometry and software architecture.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <section class="capabilities" aria-labelledby="capabilities-title">
@@ -151,7 +561,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </div>
     </section>
 
-    <section class="services" aria-labelledby="services-title">
+    <section id="services" class="services" aria-labelledby="services-title">
       <p class="section-kicker">Freelance services</p>
       <h2 id="services-title">Project work, maintenance, and technical review.</h2>
       <ul>
@@ -167,17 +577,48 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <h2 id="contact-title">Available for remote roles and freelance contracts.</h2>
       <p>
         <a href="mailto:garufides@gmail.com">garufides@gmail.com</a>
-        <a href="https://github.com/GustavoGarufi">GitHub</a>
-        <a href="https://www.linkedin.com/in/gustavo-garufi-03944b122">LinkedIn</a>
+        <a href="https://github.com/GustavoGarufi">
+          <img src="/brand/github.svg" alt="" width="21" height="21" />
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/gustavo-garufi/">
+          <img src="/brand/linkedin.png" alt="" width="21" height="21" />
+          LinkedIn
+        </a>
+        <a href="https://t.me/Garufi_Designs">
+          <img src="/brand/telegram.svg" alt="" width="21" height="21" />
+          Telegram
+        </a>
+        <a href="https://wa.me/35677598579">
+          <img src="/brand/whatsapp.svg" alt="" width="21" height="21" />
+          WhatsApp
+        </a>
+        <a class="contact-cv" href="/cv/gustavo-garufi-cv.pdf" download="Gustavo-Garufi-CV.pdf">Download CV</a>
       </p>
-      <p class="cv-note">A downloadable CV will be added when the file is supplied.</p>
     </section>
   </main>
 
   <footer class="site-footer">
     <p>Garufi Designs · Gustavo Garufi</p>
-    <p>Prototype for review. Production site remains unchanged.</p>
+    <p class="footer-links">
+      <a href="https://www.linkedin.com/in/gustavo-garufi/">LinkedIn</a>
+      <a href="/cv/gustavo-garufi-cv.pdf" download="Gustavo-Garufi-CV.pdf">Download CV</a>
+    </p>
   </footer>
+
+  <div class="preview-float" hidden>
+    <button class="preview-float-backdrop" type="button" aria-label="Close preview"></button>
+    <div
+      class="preview-float-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="preview-float-title"
+      tabindex="-1"
+    >
+      <p id="preview-float-title" class="preview-float-title"></p>
+      <div class="preview-float-body"></div>
+    </div>
+  </div>
 
   <script>
     import "../scripts/motion.ts";
@@ -210,7 +651,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     justify-content: space-between;
     gap: 1rem;
     padding: 1rem 1.25rem;
-    background: rgb(18 20 16 / 0.82);
+    background: rgb(18 23 28 / 0.82);
     backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--color-line);
   }
@@ -235,6 +676,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   .site-nav {
     display: flex;
+    align-items: center;
     gap: 1.25rem;
   }
 
@@ -248,6 +690,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     color: var(--color-bone);
   }
 
+  .site-nav .nav-cv {
+    color: var(--color-bone);
+    border: 1px solid var(--color-line);
+    padding: 0.32rem 0.7rem;
+  }
+
+  .site-nav .nav-cv:hover {
+    border-color: rgb(240 230 216 / 0.4);
+  }
+
   .hero,
   .work,
   .scratch,
@@ -256,137 +708,517 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   .services,
   .contact {
     position: relative;
-    padding: 5.5rem 1.25rem;
+    padding: 5.5rem 1.75rem;
   }
 
-  .hero {
-    min-height: 100vh;
-    display: grid;
-    align-content: end;
-    overflow: hidden;
-    padding-top: 7rem;
-    padding-bottom: 4rem;
-  }
-
-  .hero-plane {
+  .site-string {
     position: absolute;
+    top: 0;
+    left: 0;
     z-index: 0;
-    border: 1px solid var(--color-line);
+    width: 100%;
+    height: 100%;
+    overflow: visible;
     pointer-events: none;
   }
 
+  .site-string-glow,
+  .site-string-core {
+    fill: none;
+    stroke: url(#string-colour);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .site-string-glow {
+    stroke-width: 18;
+    opacity: 0.22;
+  }
+
+  .site-string-core {
+    stroke-width: 7;
+  }
+
+  #main,
+  .site-footer {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.95fr);
+    grid-template-areas:
+      "copy collage"
+      "founder collage"
+      "location collage";
+    align-items: start;
+    gap: 1.4rem 3rem;
+    overflow: visible;
+    padding-top: 2.1rem;
+    padding-bottom: 2.4rem;
+  }
+
+  .hero-copyblock {
+    grid-area: copy;
+  }
+
+  .hero-collage {
+    grid-area: collage;
+    align-self: center;
+  }
+
+  .hero-founder {
+    grid-area: founder;
+  }
+
+  .hero-location {
+    grid-area: location;
+  }
+
+  .hero-copyblock,
   .hero-kicker,
-  .hero-name,
-  .hero-role,
+  .hero-brand,
+  .hero-lead,
   .hero-copy,
-  .hero-meta {
+  .hero-actions,
+  .hero-founder,
+  .hero-location,
+  .hero-collage {
     position: relative;
     z-index: 1;
   }
 
-  .hero-plane-a {
-    width: min(42vw, 28rem);
-    height: min(42vw, 28rem);
-    right: 8%;
-    top: 12%;
-    background: rgb(63 107 78 / 0.18);
+  .hero-brand {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+    font-size: clamp(3.2rem, 7.2vw, 6.6rem);
   }
 
-  .hero-plane-b {
-    width: min(28vw, 18rem);
-    height: min(46vw, 24rem);
-    right: 22%;
-    top: 28%;
-    background: rgb(201 132 74 / 0.16);
+  .hero-brand span {
+    display: block;
   }
 
-  .hero-plane-c {
-    width: 38vw;
-    height: 1px;
-    left: 8%;
-    top: 11%;
-    background: var(--color-copper);
+  .hero-brand span:last-child {
+    margin-left: 8vw;
+    color: var(--color-paper);
+  }
+
+  .hero-lead {
+    margin: 1.35rem 0 0;
+    max-width: 18ch;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.45rem, 2.6vw, 2.15rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.7rem;
+    padding: 0.55rem 1rem;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+
+  .hero-cta-primary {
+    background: var(--color-bone);
+    color: var(--color-ink);
+  }
+
+  .hero-cta-secondary {
+    border: 1px solid var(--color-line);
+    color: var(--color-bone);
+  }
+
+  .hero-founder {
+    margin-top: 0.4rem;
+    max-width: 36rem;
+  }
+
+  .hero-founder-name {
+    margin: 0 0 0.55rem;
+    font-weight: 700;
+  }
+
+  .hero-founder-person {
+    color: var(--color-bone);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.45rem, 2.6vw, 2.15rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-founder-role {
+    color: var(--color-mute);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .hero-founder p {
+    margin: 0.45rem 0 0;
+    color: var(--color-mute);
+    line-height: 1.55;
+  }
+
+  .hero-location {
+    margin: 0.7rem 0 0;
+    color: var(--color-stone);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  .hero-collage {
+    position: relative;
+    min-height: 34rem;
+    overflow: visible;
+  }
+
+  .hero-slot {
+    position: absolute;
+  }
+
+  .hero-layer {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    background: var(--color-ink-soft);
+    box-shadow: 0 18px 40px rgb(0 0 0 / 0.28);
+    cursor: pointer;
+    translate: 0 0;
+    scale: 1;
+    transition:
+      translate 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      scale 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.45s ease,
+      filter 0.45s ease,
+      border-color 0.45s ease;
+  }
+
+  .hero-layer:focus-visible {
+    outline: 2px solid var(--color-stone);
+    outline-offset: 3px;
+  }
+
+  .hero-collage.is-spread .hero-layer:not(.is-hovered) {
+    filter: brightness(0.78);
+  }
+
+  .hero-layer.is-hovered {
+    scale: 1.05;
+    border-color: rgb(240 230 216 / 0.38);
+    box-shadow: 0 26px 54px rgb(0 0 0 / 0.42);
+    filter: none;
+  }
+
+  .hero-collage[data-focus="portrait"] .hero-slot-portrait,
+  .hero-collage[data-focus="logo"] .hero-slot-logo,
+  .hero-collage[data-focus="jump"] .hero-slot-jump,
+  .hero-collage[data-focus="interface"] .hero-slot-interface {
+    z-index: 6;
+  }
+
+  .hero-collage[data-focus="portrait"] .hero-layer-logo {
+    translate: 7% -7%;
+  }
+
+  .hero-collage[data-focus="portrait"] .hero-layer-jump {
+    translate: 8% 12%;
+  }
+
+  .hero-collage[data-focus="portrait"] .hero-interface {
+    translate: -6% 14%;
+  }
+
+  .hero-collage[data-focus="logo"] .hero-portrait {
+    translate: -10% 12%;
+  }
+
+  .hero-collage[data-focus="logo"] .hero-layer-jump {
+    translate: 5% 14%;
+  }
+
+  .hero-collage[data-focus="logo"] .hero-interface {
+    translate: -10% 10%;
+  }
+
+  .hero-collage[data-focus="jump"] .hero-layer-logo {
+    translate: 2% -16%;
+  }
+
+  .hero-collage[data-focus="jump"] .hero-portrait {
+    translate: -12% -6%;
+  }
+
+  .hero-collage[data-focus="jump"] .hero-interface {
+    translate: -12% 4%;
+  }
+
+  .hero-collage[data-focus="interface"] .hero-portrait {
+    translate: 4% -14%;
+  }
+
+  .hero-collage[data-focus="interface"] .hero-layer-logo {
+    translate: 7% -8%;
+  }
+
+  .hero-collage[data-focus="interface"] .hero-layer-jump {
+    translate: 10% 8%;
+  }
+
+  .hero-layer img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-layer figcaption {
+    position: absolute;
+    right: 0.7rem;
+    bottom: 0.6rem;
+    color: var(--color-bone);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.7);
+  }
+
+  .hero-slot-logo {
+    top: 0;
+    right: 0;
+    width: 74%;
+    aspect-ratio: 16 / 10;
+  }
+
+  .hero-slot-jump {
+    right: 0;
+    bottom: 0;
+    width: 64%;
+    aspect-ratio: 16 / 10;
+    z-index: 1;
+  }
+
+  .hero-layer-logo img {
+    object-position: 50% 42%;
+  }
+
+  .hero-layer-jump img {
+    object-position: 78% 68%;
+  }
+
+  .hero-slot-interface {
+    left: 0;
+    bottom: 1.1rem;
+    width: 12.2rem;
+    z-index: 2;
+  }
+
+  .hero-interface {
+    height: auto;
+    padding: 0.9rem 0.95rem 1rem;
+    background: rgb(18 23 28 / 0.94);
+  }
+
+  .hero-interface p {
+    margin: 0 0 0.55rem;
+    color: var(--color-stone);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .hero-interface ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.35rem;
+    color: var(--color-bone);
+    font-size: 0.86rem;
+  }
+
+  .hero-slot-portrait {
+    left: 0;
+    top: 3.4rem;
+    width: min(44%, 13.2rem);
+    aspect-ratio: 4 / 5;
+    z-index: 3;
+  }
+
+  .hero-portrait img {
+    object-position: 50% 18%;
+  }
+
+  .preview-float {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+  }
+
+  .preview-float[hidden] {
+    display: none;
+  }
+
+  .preview-float-backdrop {
+    position: absolute;
+    inset: 0;
     border: 0;
+    background: rgb(8 11 14 / 0.62);
+    opacity: 0;
+    cursor: pointer;
+    transition: opacity 0.45s ease;
+  }
+
+  .hero-layer.is-lifted,
+  .scratch-layer.is-lifted,
+  html.line-reveal .scratch-layer.is-lifted,
+  html.line-reveal .scratch-layer.is-drawn.is-lifted {
+    opacity: 0;
+  }
+
+  .preview-float.is-open .preview-float-backdrop {
+    opacity: 1;
+  }
+
+  .preview-float-card {
+    position: fixed;
+    z-index: 1;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid rgb(240 230 216 / 0.22);
+    background: var(--color-ink-soft);
+    box-shadow: 0 28px 70px rgb(0 0 0 / 0.48);
+    cursor: pointer;
+  }
+
+  .preview-float-card:focus-visible {
+    outline: 2px solid var(--color-stone);
+    outline-offset: 4px;
+  }
+
+  .preview-float-title {
+    position: absolute;
+    left: 0.85rem;
+    bottom: 0.7rem;
+    z-index: 1;
+    margin: 0;
+    color: var(--color-bone);
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 10px rgb(0 0 0 / 0.75);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease 0.32s;
+  }
+
+  .preview-float.is-open .preview-float-title {
+    opacity: 1;
+  }
+
+  .preview-float-body,
+  .preview-float-body .hero-layer,
+  .preview-float-body .scratch-layer {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    cursor: pointer;
+    translate: none;
+    scale: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .preview-float-body img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #0d1216;
+  }
+
+  .preview-float-body figcaption {
+    display: none;
+  }
+
+  .preview-float-body .hero-interface {
+    height: 100%;
+    padding: 1.35rem 1.25rem 1.5rem;
+    border: 0;
+    box-shadow: none;
+    cursor: pointer;
+  }
+
+  .preview-float-body .hero-interface ul {
+    font-size: 1.08rem;
+    gap: 0.6rem;
   }
 
   .hero-kicker,
   .section-kicker {
     margin: 0 0 1rem;
     max-width: 100%;
-    color: var(--color-copper);
+    color: var(--color-stone);
     letter-spacing: 0.16em;
     text-transform: uppercase;
     font-size: 0.74rem;
     font-weight: 700;
-  }
-
-  .hero-name {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 800;
-    line-height: 0.82;
-    letter-spacing: -0.07em;
-    font-size: clamp(3.1rem, 13vw, 11.5rem);
-    max-width: 100%;
-  }
-
-  .hero-name span {
-    display: block;
-  }
-
-  .hero-name .line-b {
-    margin-left: 12vw;
-    color: var(--color-paper);
-  }
-
-  .hero-role {
-    margin: 1.4rem 0 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.1rem, 2.4vw, 1.8rem);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    line-height: 1.45;
   }
 
   .hero-copy {
-    max-width: 36rem;
+    max-width: 34rem;
     margin: 1rem 0 0;
     color: var(--color-mute);
     font-size: 1.05rem;
     line-height: 1.6;
   }
 
-  .hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2rem;
-    margin: 2rem 0 0;
-  }
-
-  .hero-meta dt {
-    color: var(--color-mute);
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .hero-meta dd {
-    margin: 0.3rem 0 0;
-  }
-
   .work {
     min-height: 100vh;
     display: grid;
-    gap: 1.25rem;
-    overflow: hidden;
+    gap: 3rem;
+    overflow: visible;
   }
 
   .work-intro,
   .scratch-copy,
-  .career,
   .capabilities,
   .services,
   .contact {
     max-width: 72rem;
+  }
+
+  .career {
+    max-width: 78rem;
+  }
+
+  .career h2 {
+    max-width: 16ch;
   }
 
   h2 {
@@ -416,7 +1248,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   .panel-index {
     margin: 0;
-    color: var(--color-copper);
+    color: var(--color-stone);
     font-family: var(--font-display);
     font-size: 0.9rem;
   }
@@ -438,28 +1270,411 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     line-height: 1.6;
   }
 
-  .placeholder {
-    display: grid;
-    gap: 0.35rem;
-    margin-top: 1rem;
-    min-height: 9rem;
-    padding: 1rem;
-    align-content: end;
-    background:
-      linear-gradient(135deg, rgb(239 232 216 / 0.05), transparent 40%),
-      repeating-linear-gradient(
-        -45deg,
-        rgb(239 232 216 / 0.05) 0 10px,
-        transparent 10px 20px
-      );
-    border: 1px dashed rgb(239 232 216 / 0.28);
+  .work-still,
+  .work-trailer,
+  .work-viz {
+    margin: 1rem 0 0;
   }
 
-  .placeholder span {
-    color: var(--color-copper);
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
+  .work-still img,
+  .scratch-layer img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    background: #0d1216;
+  }
+
+  .work-trailer {
+    margin: 1rem 0 0;
+    background: #0d1216;
+    border: 1px solid var(--color-line);
+  }
+
+  .trailer-stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #0d1216;
+  }
+
+  .trailer-stage :global(iframe),
+  [data-trailer-mount] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none;
+  }
+
+  .work-trailer.has-started .trailer-stage::before,
+  .work-trailer.has-started .trailer-stage::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .work-trailer.has-started .trailer-stage::before {
+    top: 0;
+    height: 3.6rem;
+    background: linear-gradient(rgb(13 18 22 / 0.96), rgb(13 18 22 / 0));
+  }
+
+  .work-trailer.has-started .trailer-stage::after {
+    bottom: 0;
+    height: 3.8rem;
+    background: linear-gradient(rgb(13 18 22 / 0), rgb(13 18 22 / 0.92));
+  }
+
+  .trailer-poster,
+  .trailer-resume,
+  .trailer-hit {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: #0d1216;
+    cursor: pointer;
+  }
+
+  .trailer-hit {
+    z-index: 2;
+    background: transparent;
+  }
+
+  .trailer-resume {
+    bottom: 3.15rem;
+    z-index: 3;
+    background: rgb(18 23 28 / 0.38);
+  }
+
+  .trailer-resume .trailer-play {
+    min-width: 9.5rem;
+    justify-content: center;
+    padding: 1rem 1.2rem;
+  }
+
+  .trailer-poster img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.86) brightness(0.78);
+  }
+
+  .trailer-play {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.7rem 1rem 0.7rem 0.85rem;
+    border: 1px solid rgb(240 230 216 / 0.34);
+    background: rgb(18 23 28 / 0.78);
+    color: var(--color-bone);
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
+  }
+
+  .trailer-play::before {
+    content: "";
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 6px 0 6px 10px;
+    border-color: transparent transparent transparent var(--color-stone);
+  }
+
+  .trailer-controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.7rem 0.62rem;
+    border-top: 1px solid var(--color-line);
+    background: rgb(18 23 28 / 0.92);
+  }
+
+  .trailer-controls[hidden],
+  .trailer-poster[hidden],
+  .trailer-resume[hidden],
+  .trailer-hit[hidden] {
+    display: none;
+  }
+
+  .trailer-icon {
+    display: grid;
+    place-items: center;
+    width: 1.85rem;
+    height: 1.85rem;
+    padding: 0;
+    border: 1px solid var(--color-line);
+    background: transparent;
+    color: var(--color-bone);
+    cursor: pointer;
+  }
+
+  .trailer-icon:hover,
+  .trailer-icon:focus-visible {
+    border-color: rgb(201 162 122 / 0.7);
+    color: var(--color-stone);
+  }
+
+  .trailer-icon svg {
+    width: 0.86rem;
+    height: 0.86rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .trailer-icon .icon-pause,
+  .trailer-icon .icon-muted,
+  .work-trailer.is-playing .trailer-icon .icon-play,
+  .work-trailer.is-muted .trailer-icon .icon-sound {
+    display: none;
+  }
+
+  .work-trailer.is-playing .trailer-icon .icon-pause,
+  .work-trailer.is-muted .trailer-icon .icon-muted {
+    display: block;
+  }
+
+  .trailer-icon .icon-play path,
+  .trailer-icon .icon-pause path,
+  .trailer-icon .icon-sound path:first-child,
+  .trailer-icon .icon-muted path:first-child {
+    fill: currentColor;
+    stroke: none;
+  }
+
+  .trailer-seek {
+    flex: 1;
+    appearance: none;
+    height: 1.15rem;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .trailer-seek::-webkit-slider-runnable-track {
+    height: 2px;
+    background: linear-gradient(
+      to right,
+      var(--color-stone) var(--progress, 0%),
+      rgb(240 230 216 / 0.2) var(--progress, 0%)
+    );
+  }
+
+  .trailer-seek::-webkit-slider-thumb {
+    appearance: none;
+    width: 0.72rem;
+    height: 0.72rem;
+    margin-top: -0.3rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-bone);
+  }
+
+  .trailer-seek::-moz-range-track {
+    height: 2px;
+    background: rgb(240 230 216 / 0.2);
+  }
+
+  .trailer-seek::-moz-range-progress {
+    height: 2px;
+    background: var(--color-stone);
+  }
+
+  .trailer-seek::-moz-range-thumb {
+    width: 0.72rem;
+    height: 0.72rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-bone);
+  }
+
+  .trailer-controls span {
+    color: var(--color-mute);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .trailer-title {
+    margin: 0;
+    padding: 0.55rem 0.75rem 0.7rem;
+    color: var(--color-mute);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+  }
+
+  .work-viz {
+    overflow: hidden;
+    background: #10161b;
+    border: 1px solid var(--color-line);
+  }
+
+  .work-viz svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .work-viz figcaption,
+  .work-viz p.pipe-readout,
+  .work-viz p.viz-tech {
+    margin: 0;
+    padding: 0.55rem 0.75rem 0.7rem;
+    color: var(--color-mute);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    line-height: 1.45;
+  }
+
+  .work-viz p.viz-tech {
+    padding-bottom: 0;
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+  }
+
+  .work-viz p.pipe-readout {
+    padding-top: 0.35rem;
+    padding-bottom: 0;
+    font-size: 0.72rem;
+  }
+
+  .viz-ground {
+    fill: #10161b;
+  }
+
+  .viz-grid path {
+    fill: none;
+    stroke: rgb(240 230 216 / 0.06);
+    stroke-width: 1;
+  }
+
+  .viz-plate {
+    fill: #1b232b;
+    stroke: rgb(201 162 122 / 0.55);
+    stroke-width: 1.2;
+  }
+
+  .viz-rim {
+    fill: #24303a;
+    stroke: var(--color-water);
+    stroke-width: 1.2;
+  }
+
+  .viz-chip {
+    fill: rgb(201 162 122 / 0.22);
+  }
+
+  .viz-chip-water {
+    fill: rgb(126 175 192 / 0.28);
+  }
+
+  .viz-wire,
+  .stack-link,
+  .pipe-route,
+  .pipe-stub {
+    fill: none;
+    stroke: var(--color-water);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  .pipe-route {
+    stroke: rgb(126 175 192 / 0.45);
+    stroke-dasharray: 5 7;
+  }
+
+  .viz-label,
+  .pipe-stage text,
+  .pipe-packet text {
+    fill: var(--color-bone);
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .viz-label-center {
+    text-anchor: middle;
+  }
+
+  .pipe-stage text {
+    text-anchor: middle;
+    font-size: 12px;
+  }
+
+  .pipe-meta {
+    fill: var(--color-mute) !important;
+    font-family: var(--font-body) !important;
+    font-size: 8px !important;
+    letter-spacing: 0.01em;
+    text-transform: none;
+  }
+
+  .stack-node {
+    fill: #12171c;
+    stroke: var(--color-stone);
+    stroke-width: 1.2;
+  }
+
+  .stack-node.is-live {
+    fill: var(--color-water);
+    stroke: var(--color-water);
+  }
+
+  .pipe-stage rect {
+    fill: #1b232b;
+    stroke: rgb(240 230 216 / 0.22);
+    stroke-width: 1.2;
+  }
+
+  .pipe-stage.is-live rect {
+    stroke: var(--color-stone);
+  }
+
+  .pipe-packet rect {
+    fill: #c9a27a;
+  }
+
+  .pipe-packet-b rect {
+    fill: #7eafc0;
+  }
+
+  .pipe-packet-c rect {
+    fill: #e7eef1;
+  }
+
+  .pipe-packet-d rect {
+    fill: #c9a27a;
+  }
+
+  .pipe-packet text {
+    fill: #12171c;
+    text-anchor: middle;
+    font-size: 9px;
+    letter-spacing: 0;
+    text-transform: none;
   }
 
   .scratch {
@@ -467,20 +1682,46 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     gap: 2rem;
   }
 
+  .scratch h2 {
+    max-width: 16ch;
+  }
+
+  .scratch-copy p + p {
+    margin-top: 0.9rem;
+  }
+
+  .scratch-status {
+    color: var(--color-bone);
+    font-weight: 700;
+  }
+
   .scratch-stack {
     display: grid;
-    gap: 0.8rem;
+    gap: 1.7rem;
   }
 
   .scratch-layer {
-    padding: 1.4rem 1.2rem;
+    margin: 0;
+    overflow: hidden;
     border: 1px solid var(--color-line);
-    background: rgb(28 31 26 / 0.9);
-    font-family: var(--font-display);
-    font-size: clamp(1.2rem, 3vw, 2rem);
+    background: rgb(27 35 43 / 0.9);
+    cursor: pointer;
   }
 
-  .scratch-layer-2 {
+  .scratch-layer:focus-visible {
+    outline: 2px solid var(--color-stone);
+    outline-offset: 3px;
+  }
+
+  .scratch-layer figcaption {
+    padding: 0.7rem 0.9rem 0.85rem;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+  }
+
+  .scratch-layer-2,
+  .scratch-layer-4 {
     margin-left: 8vw;
   }
 
@@ -488,25 +1729,103 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     margin-left: 16vw;
   }
 
+  .career-track {
+    position: relative;
+    margin-top: 2.4rem;
+  }
+
+  .career-timeline {
+    position: absolute;
+    top: 0.35rem;
+    bottom: 0.35rem;
+    left: 0.28rem;
+    width: 1px;
+    background: var(--color-line);
+  }
+
+  .career-timeline-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: scaleY(1);
+    transform-origin: top center;
+    background: linear-gradient(var(--color-stone), var(--color-water));
+  }
+
   .career-list {
     list-style: none;
     padding: 0;
-    margin: 2rem 0 0;
+    margin: 0;
     display: grid;
-    gap: 1rem;
+    gap: 0;
   }
 
-  .career-list li {
+  .career-stage {
     display: grid;
-    gap: 0.25rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--color-line);
+    gap: 0.45rem;
+    padding: 0 0 2.1rem 1.5rem;
+    border: 0;
   }
 
-  .career-list span {
-    color: var(--color-copper);
+  .career-stage:last-child {
+    padding-bottom: 0;
+  }
+
+  .career-date {
+    margin: 0;
+    color: var(--color-stone);
     font-size: 0.82rem;
     letter-spacing: 0.08em;
+  }
+
+  .career-body h3 {
+    margin: 0 0 0.7rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .career-body p {
+    margin: 0 0 0.75rem;
+    max-width: 46rem;
+  }
+
+  .career-tech {
+    margin-top: 0.35rem;
+  }
+
+  .career-tech span {
+    display: block;
+    margin-bottom: 0.2rem;
+    color: var(--color-stone);
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .career-stage {
+    position: relative;
+  }
+
+  .career-stage::before {
+    content: "";
+    position: absolute;
+    left: 0.05rem;
+    width: 0.48rem;
+    height: 0.48rem;
+    margin-top: 0.28rem;
+    border-radius: 50%;
+    background: var(--color-stone);
+    border: 1px solid var(--color-stone);
+  }
+
+  .career.is-live .career-stage::before {
+    background: var(--color-ink);
+  }
+
+  .career.is-live .career-stage.is-reached::before {
+    background: var(--color-stone);
   }
 
   .capability-grid {
@@ -525,7 +1844,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   .services li {
     padding-left: 1rem;
-    border-left: 2px solid var(--color-felt);
+    border-left: 2px solid var(--color-water);
   }
 
   .contact p:has(a) {
@@ -537,17 +1856,50 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   }
 
   .contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     color: var(--color-bone);
   }
 
-  .cv-note {
-    font-size: 0.92rem;
+  .contact a img {
+    width: auto;
+    height: 1.25rem;
+    display: block;
+  }
+
+  .contact a.contact-cv {
+    color: var(--color-bone);
+    border: 1px solid var(--color-line);
+    padding: 0.4rem 0.8rem;
+  }
+
+  .contact a.contact-cv:hover {
+    border-color: rgb(240 230 216 / 0.4);
   }
 
   .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    align-items: baseline;
+    justify-content: space-between;
     padding: 2rem 1.25rem 3rem;
+    background: rgb(18 23 28 / 0.82);
+    backdrop-filter: blur(16px);
     border-top: 1px solid var(--color-line);
     color: var(--color-mute);
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    margin: 0;
+  }
+
+  .footer-links a {
+    color: var(--color-bone);
   }
 
   @media (min-width: 900px) {
@@ -567,10 +1919,21 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     .work {
       grid-template-columns: 0.9fr 1.1fr;
       align-items: start;
-      height: 100vh;
       min-height: 100vh;
-      padding-top: 5.75rem;
-      padding-bottom: 1.25rem;
+      padding-top: 4.25rem;
+      padding-bottom: 4.5rem;
+      gap: 5.5rem;
+    }
+
+    .career-stage {
+      grid-template-columns: 12.5rem minmax(0, 1fr);
+      column-gap: 2.6rem;
+      align-items: start;
+      padding-bottom: 2.6rem;
+    }
+
+    .career-date {
+      padding-top: 0.28rem;
     }
 
     .work-panel {
@@ -586,9 +1949,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       margin: 0.25rem 0;
     }
 
-    .placeholder {
-      min-height: 4.25rem;
+    .work-still,
+    .work-trailer,
+    .work-viz {
       margin-top: 0.6rem;
+    }
+
+    .trailer-controls {
+      gap: 0.4rem;
+      padding: 0.45rem 0.5rem 0.5rem;
     }
 
     .work-intro {
@@ -598,8 +1967,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     }
 
     .scratch {
-      grid-template-columns: 0.9fr 1.1fr;
-      align-items: center;
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: start;
+    }
+
+    .scratch-copy {
+      position: sticky;
+      top: 6rem;
     }
 
     .capability-grid {
@@ -619,6 +1993,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       left: 0;
       right: 0;
       flex-direction: column;
+      align-items: flex-start;
       padding: 1rem 1.25rem 1.25rem;
       background: var(--color-ink);
       border-bottom: 1px solid var(--color-line);
@@ -628,8 +2003,64 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       display: flex;
     }
 
-    .hero-name {
-      font-size: clamp(2.7rem, 14vw, 4.4rem);
+    .hero {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "copy"
+        "collage"
+        "founder"
+        "location";
+      gap: 1.4rem;
+    }
+
+    .hero-brand {
+      font-size: clamp(2.8rem, 16vw, 4.4rem);
+    }
+
+    .hero-brand span:last-child {
+      margin-left: 0;
+    }
+
+    .hero-collage {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: 0.7rem;
+      min-height: 0;
+    }
+
+    .hero-slot {
+      position: relative;
+      inset: auto;
+      width: auto;
+      height: auto;
+    }
+
+    .hero-slot-logo,
+    .hero-slot-jump {
+      grid-column: 1 / -1;
+      width: auto;
+    }
+
+    .hero-slot-logo {
+      order: 1;
+    }
+
+    .hero-slot-portrait {
+      order: 2;
+      width: auto;
+    }
+
+    .hero-slot-interface {
+      order: 3;
+      width: auto;
+    }
+
+    .hero-slot-jump {
+      order: 4;
+    }
+
+    .hero-interface {
+      height: 100%;
     }
 
     .hero-kicker {
@@ -637,21 +2068,38 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       letter-spacing: 0.1em;
     }
 
-    .hero-name .line-b,
     .work-panel-2,
     .work-panel-3,
     .scratch-layer-2,
-    .scratch-layer-3 {
+    .scratch-layer-3,
+    .scratch-layer-4 {
       margin-left: 0;
     }
 
-    .hero-meta {
-      gap: 1.25rem;
+    .site-string-glow {
+      stroke-width: 12;
     }
 
-    .hero-plane-a,
-    .hero-plane-b {
-      opacity: 0.7;
+    .site-string-core {
+      stroke-width: 5;
+    }
+
+    .hero {
+      min-height: 0;
+      align-content: start;
+      padding-top: 1.75rem;
+      padding-bottom: 2.25rem;
+    }
+
+    .hero,
+    .work,
+    .scratch,
+    .career,
+    .capabilities,
+    .services,
+    .contact {
+      padding-left: 1.7rem;
+      padding-right: 1.7rem;
     }
   }
 
@@ -661,8 +2109,86 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       min-height: auto;
     }
 
-    .hero-plane-c {
-      display: none;
+    .hero-layer,
+    .preview-float-backdrop,
+    .preview-float-title {
+      transition: none;
     }
+
+    .hero-collage.is-spread .hero-layer:not(.is-hovered),
+    .hero-collage[data-focus] .hero-layer {
+      translate: 0 0;
+      scale: 1;
+      filter: none;
+    }
+
+    .preview-float-backdrop,
+    .preview-float.is-open .preview-float-title {
+      opacity: 1;
+    }
+  }
+
+  html.line-reveal .hero-kicker,
+  html.line-reveal .hero-brand,
+  html.line-reveal .hero-lead,
+  html.line-reveal .hero-copy,
+  html.line-reveal .hero-actions,
+  html.line-reveal .hero-founder,
+  html.line-reveal .hero-location,
+  html.line-reveal .hero-collage,
+  html.line-reveal .work-intro,
+  html.line-reveal .work-panel,
+  html.line-reveal .scratch-copy,
+  html.line-reveal .scratch-stack .scratch-layer,
+  html.line-reveal .career > .section-kicker,
+  html.line-reveal .career > h2,
+  html.line-reveal .career-stage,
+  html.line-reveal .capabilities > .section-kicker,
+  html.line-reveal .capabilities > h2,
+  html.line-reveal .capability-grid > div,
+  html.line-reveal .services > .section-kicker,
+  html.line-reveal .services > h2,
+  html.line-reveal .services li,
+  html.line-reveal .contact > *,
+  html.line-reveal .site-footer,
+  html.line-reveal [data-line-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.55s ease,
+      transform 0.55s ease;
+  }
+
+  html.line-reveal .hero-kicker.is-drawn,
+  html.line-reveal .hero-brand.is-drawn,
+  html.line-reveal .hero-lead.is-drawn,
+  html.line-reveal .hero-copy.is-drawn,
+  html.line-reveal .hero-actions.is-drawn,
+  html.line-reveal .hero-founder.is-drawn,
+  html.line-reveal .hero-location.is-drawn,
+  html.line-reveal .hero-collage.is-drawn,
+  html.line-reveal .work-intro.is-drawn,
+  html.line-reveal .work-panel.is-drawn,
+  html.line-reveal .scratch-copy.is-drawn,
+  html.line-reveal .scratch-stack .scratch-layer.is-drawn,
+  html.line-reveal .career > .section-kicker.is-drawn,
+  html.line-reveal .career > h2.is-drawn,
+  html.line-reveal .career-stage.is-drawn,
+  html.line-reveal .capabilities > .section-kicker.is-drawn,
+  html.line-reveal .capabilities > h2.is-drawn,
+  html.line-reveal .capability-grid > div.is-drawn,
+  html.line-reveal .services > .section-kicker.is-drawn,
+  html.line-reveal .services > h2.is-drawn,
+  html.line-reveal .services li.is-drawn,
+  html.line-reveal .contact > .is-drawn,
+  html.line-reveal .site-footer.is-drawn,
+  html.line-reveal [data-line-reveal].is-drawn {
+    opacity: 1;
+    transform: none;
+  }
+
+  html.line-reveal .scratch-stack .scratch-layer.is-lifted,
+  html.line-reveal .scratch-stack .scratch-layer.is-drawn.is-lifted {
+    opacity: 0;
   }
 </style>

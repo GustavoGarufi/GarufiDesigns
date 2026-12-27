@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Syne", "Arial Narrow", sans-serif;
+  --font-display: "Anybody", "Arial Narrow", sans-serif;
   --font-body: "Manrope", "Segoe UI", sans-serif;
-  --color-ink: #121410;
-  --color-ink-soft: #1c1f1a;
-  --color-bone: #efe8d8;
-  --color-paper: #f6f1e6;
-  --color-mute: #b7b09f;
-  --color-copper: #c9844a;
-  --color-felt: #3f6b4e;
-  --color-line: rgb(239 232 216 / 0.16);
+  --color-ink: #12171c;
+  --color-ink-soft: #1b232b;
+  --color-bone: #f0e6d8;
+  --color-paper: #f6efe4;
+  --color-mute: #b7aa9a;
+  --color-stone: #c9a27a;
+  --color-water: #7eafc0;
+  --color-line: rgb(240 230 216 / 0.16);
 }
 
 html {
@@ -21,22 +21,28 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-body);
-  background:
-    radial-gradient(circle at 12% 8%, rgb(201 132 74 / 0.12), transparent 28%),
-    radial-gradient(circle at 88% 18%, rgb(63 107 78 / 0.16), transparent 32%),
-    var(--color-ink);
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(ellipse 180% 820px at 50% 160px, rgb(201 162 122 / 0.28) 0 220px, transparent 74%),
+    radial-gradient(ellipse 190% 860px at 50% 620px, rgb(201 162 122 / 0.28) 0 260px, transparent 72%),
+    radial-gradient(ellipse 190% 860px at 50% 1580px, rgb(126 175 192 / 0.22) 0 260px, transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M0 0.5 H56 M0.5 0 V56' fill='none' stroke='rgba(240,230,216,0.11)' stroke-width='1' stroke-dasharray='3.5 6.5'/%3E%3Ccircle cx='0.5' cy='0.5' r='1.15' fill='rgba(240,230,216,0.22)'/%3E%3C/svg%3E");
+  background-size: auto, 100% 2200px, 100% 2200px, 56px 56px;
+  background-repeat: no-repeat, repeat-y, repeat-y, repeat;
+  background-position: 0 0, 0 280px, 0 280px, 0 0;
 }
 
 ::selection {
-  background: var(--color-copper);
+  background: var(--color-stone);
   color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-copper);
+  outline: 2px solid var(--color-stone);
   outline-offset: 3px;
 }
 
