@@ -13,6 +13,7 @@ let revealsBound = false;
 const REVEAL_SELECTOR = [
   ".hero-kicker",
   ".hero-brand",
+  ".hero-title",
   ".hero-lead",
   ".hero-copy",
   ".hero-actions",
@@ -184,7 +185,7 @@ let previewFloatCleanup: (() => void) | null = null;
 
 function cardTitle(layer: HTMLElement) {
   if (layer.dataset.card === "portrait") return "Gustavo Garufi";
-  if (layer.dataset.card === "interface") return "Studio stack";
+  if (layer.dataset.card === "interface") return "Engineering stack";
   return layer.querySelector("figcaption")?.textContent?.trim() || layer.getAttribute("aria-label") || "Preview";
 }
 

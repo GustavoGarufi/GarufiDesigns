@@ -1,0 +1,28 @@
+---
+import InnerLayout from "../layouts/InnerLayout.astro";
+---
+
+<InnerLayout
+  title="Page not found — Garufi Designs"
+  description="This URL is not a current page on Garufi Designs."
+  path="/404/"
+  robots="noindex"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Not found", path: "/404/" },
+  ]}
+>
+  <h1>This page is not on Garufi Designs</h1>
+  <p class="inner-lead">
+    The address may be an older portfolio URL. These are the current public pages.
+  </p>
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/about/">About Gustavo Garufi</a></li>
+    <li><a href="/services/">Services</a></li>
+    <li><a href="/#work">Selected work</a></li>
+    <li><a href="/work/xr-radar/">XR Radar</a></li>
+    <li><a href="/work/scratch/">Scratch</a></li>
+    <li><a href="/contact/">Contact</a></li>
+  </ul>
+</InnerLayout>

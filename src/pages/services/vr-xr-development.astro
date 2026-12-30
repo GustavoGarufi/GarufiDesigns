@@ -1,0 +1,152 @@
+---
+import InnerLayout from "../../layouts/InnerLayout.astro";
+import FaqList from "../../components/FaqList.astro";
+import ContactBand from "../../components/ContactBand.astro";
+import { pageByPath, site } from "../../data/site";
+
+const page = pageByPath("/services/vr-xr-development/");
+const faqs = [
+  {
+    question: "Can I hire a freelance Unity developer for Meta Quest work?",
+    answer:
+      "Yes. I take freelance VR and XR projects in Unity and C#. That includes Meta Quest work with hand tracking, physics and multiplayer networking. You work directly with me from the first conversation through delivery.",
+  },
+  {
+    question: "What XR work can I review before we start?",
+    answer:
+      "Scratch is the public case study. It is an independent VR billiards game for Meta Quest, with gameplay screenshots and a trailer. It is still in active development.",
+  },
+  {
+    question: "Do you work with teams outside Malta and Italy?",
+    answer:
+      "Yes. I am based in Malta and Italy. Remote VR development is available worldwide. On-site work across the European Union is possible by arrangement.",
+  },
+  {
+    question: "What should a first XR brief include?",
+    answer:
+      "The headset or platform, whether the project is new or already underway, and whether you need a prototype, a playable build or ongoing development.",
+  },
+];
+---
+
+<InnerLayout
+  title={page.title}
+  description={page.description}
+  path={page.path}
+  ogImage={page.ogImage}
+  current="/services/"
+  clientRouter
+  slideTransition
+  backHref="/services/"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services/" },
+    { name: "VR and XR", path: page.path },
+  ]}
+  schemaNodes={[
+    {
+      "@type": "Service",
+      "@id": "https://www.garufidesigns.com/services/vr-xr-development/#service",
+      name: "VR and XR development",
+      serviceType: "Unity XR and Meta Quest development",
+      description: page.description,
+      url: "https://www.garufidesigns.com/services/vr-xr-development/",
+      provider: { "@id": site.ids.organization },
+      areaServed: [...site.areaServed],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    },
+  ]}
+>
+  <p class="inner-kicker">Service</p>
+  <h1>Freelance VR and Unity XR development</h1>
+  <p class="inner-lead">
+    Unity, VR and XR are additional capabilities beside the full-stack
+    practice. I design and build immersive software in Unity and C#, including
+    Meta Quest work with hand tracking, physics and multiplayer networking.
+  </p>
+
+  <div class="fact-grid">
+    <div class="fact-card">
+      <strong>Technologies</strong>
+      C# · Unity · OpenXR · Meta Quest · Hand tracking · Multiplayer · Physics · Procedural geometry
+    </div>
+    <div class="fact-card">
+      <strong>Project types</strong>
+      Independent VR games, interaction prototypes and custom XR tools.
+    </div>
+    <div class="fact-card">
+      <strong>Engagement</strong>
+      Freelance project, ongoing contract, consultancy or a remote engineering role.
+    </div>
+    <div class="fact-card">
+      <strong>Availability</strong>
+      {site.geographyShort}
+    </div>
+  </div>
+
+  <section class="inner-section">
+    <h2>VR development capabilities</h2>
+    <ul>
+      <li>Controller-free hand-tracking interactions for Meta Quest.</li>
+      <li>Physics-driven gameplay and spatial interaction systems.</li>
+      <li>Multiplayer networking for competitive or social VR sessions.</li>
+      <li>Procedural geometry, including custom table generation in Scratch.</li>
+      <li>Device testing of a playable build on Quest hardware.</li>
+    </ul>
+  </section>
+
+  <section class="inner-section">
+    <h2>See the XR work in public</h2>
+    <p>
+      Scratch is my independent VR billiards game for Meta Quest. A first
+      playable version was submitted to a Meta VR developer competition in
+      November 2026, and the project is still in active development.
+    </p>
+    <div class="media-row">
+      <figure>
+        <img
+          src="/scratch/hand-tracking.jpg"
+          alt="Tracked hand reaching toward the cue ball on a Scratch table"
+          width="1920"
+          height="1280"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Hand tracking in Scratch</figcaption>
+      </figure>
+      <figure>
+        <img
+          src="/scratch/jump-shot.jpg"
+          alt="Scratch jump shot with a tracked hand, cue line, and raised cue ball"
+          width="1920"
+          height="1280"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Physics-based jump shot</figcaption>
+      </figure>
+    </div>
+    <p>
+      The full write-up, more screenshots and the trailer are on the{" "}
+      <a href="/work/scratch/">Scratch case study</a>. You can also watch the{" "}
+      <a href="https://youtu.be/D-BMnLVRW3c">trailer on YouTube</a>.
+    </p>
+  </section>
+
+  <FaqList items={faqs} />
+
+  <ContactBand
+    title="Discuss a VR or XR project"
+    copy="Tell me the headset, the interaction you need and whether this is a new build or an existing Unity project."
+    primaryLabel="Discuss a VR or XR project"
+    secondaryHref="/work/scratch/"
+    secondaryLabel="Read the Scratch case study"
+  />
+</InnerLayout>

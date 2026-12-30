@@ -1,0 +1,64 @@
+---
+import LineIcon from "./LineIcon.astro";
+import { site } from "../data/site";
+
+interface Props {
+  title?: string;
+  copy?: string;
+  primaryHref?: string;
+  primaryLabel?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+}
+
+const {
+  title = "Let’s talk about the work",
+  copy = "Tell me what you are building, improving or hiring for. I work with businesses, startups and development teams worldwide.",
+  primaryHref = "/contact/",
+  primaryLabel = "Start a conversation",
+  secondaryHref = site.profiles.cv,
+  secondaryLabel = "Download CV",
+} = Astro.props;
+
+const secondaryIsCv = secondaryHref.endsWith(".pdf");
+---
+
+<section class="contact-band inner-string-section" aria-labelledby="contact-band-title">
+  <p class="inner-kicker">Contact</p>
+  <h2 id="contact-band-title">{title}</h2>
+  <p>{copy}</p>
+  <div class="cta-row">
+    <a class="cta-primary" href={primaryHref}>{primaryLabel}</a>
+    {
+      secondaryIsCv ? (
+        <a href={secondaryHref} download="Gustavo-Garufi-CV.pdf">
+          {secondaryLabel}
+        </a>
+      ) : (
+        <a href={secondaryHref}>{secondaryLabel}</a>
+      )
+    }
+  </div>
+  <p class="contact-band-channels">
+    <a href={`mailto:${site.email}`}>
+      <LineIcon name="email" />
+      {site.email}
+    </a>
+    <a href={site.profiles.linkedin}>
+      <img src="/brand/linkedin.png" alt="" width="21" height="21" />
+      LinkedIn
+    </a>
+    <a href={site.profiles.github}>
+      <img src="/brand/github.svg" alt="" width="21" height="21" />
+      GitHub
+    </a>
+    <a href={site.profiles.telegram}>
+      <img src="/brand/telegram.svg" alt="" width="21" height="21" />
+      Telegram
+    </a>
+    <a href={site.profiles.whatsapp}>
+      <img src="/brand/whatsapp.svg" alt="" width="21" height="21" />
+      WhatsApp
+    </a>
+  </p>
+</section>

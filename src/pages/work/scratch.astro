@@ -1,0 +1,265 @@
+---
+import InnerLayout from "../../layouts/InnerLayout.astro";
+import ContactBand from "../../components/ContactBand.astro";
+import { pageByPath, site } from "../../data/site";
+
+const page = pageByPath("/work/scratch/");
+---
+
+<InnerLayout
+  title={page.title}
+  description={page.description}
+  path={page.path}
+  ogImage={page.ogImage}
+  ogType="article"
+  current="/work/scratch/"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Scratch", path: page.path },
+  ]}
+  schemaNodes={[
+    {
+      "@type": "VideoGame",
+      "@id": "https://www.garufidesigns.com/work/scratch/#game",
+      name: "Scratch",
+      description: page.description,
+      url: "https://www.garufidesigns.com/work/scratch/",
+      author: { "@id": site.ids.person },
+      gamePlatform: "Meta Quest",
+      genre: ["Sports", "Roguelike"],
+      playMode: ["SinglePlayer", "MultiPlayer"],
+      applicationCategory: "Game",
+      operatingSystem: "Meta Quest",
+      image: [
+        "https://www.garufidesigns.com/scratch/logo.jpg",
+        "https://www.garufidesigns.com/scratch/hand-tracking.jpg",
+        "https://www.garufidesigns.com/scratch/jump-shot.jpg",
+      ],
+    },
+    {
+      "@type": "VideoObject",
+      name: "Scratch trailer",
+      description:
+        "Trailer for Scratch, an independent VR billiards game for Meta Quest developed by Gustavo Garufi.",
+      thumbnailUrl: "https://i.ytimg.com/vi/D-BMnLVRW3c/hqdefault.jpg",
+      url: "https://youtu.be/D-BMnLVRW3c",
+    },
+  ]}
+>
+  <p class="inner-kicker">Independent game and XR development</p>
+  <h1>Scratch, a VR billiards game for Meta Quest</h1>
+  <p class="inner-lead">
+    Scratch is my independent VR billiards game for Meta Quest. I am still
+    developing it.
+  </p>
+
+  <div class="fact-grid fact-grid-3">
+    <div class="fact-card">
+      <strong>Stack</strong>
+      Unity and C# · OpenXR · Meta Quest hand tracking · Multiplayer · Physics
+    </div>
+    <div class="fact-card">
+      <strong>What it includes</strong>
+      Physics-driven billiards, roguelike modifiers, puzzles and a level editor.
+    </div>
+    <div class="fact-card">
+      <strong>Status</strong>
+      A first playable version was submitted to a Meta VR developer competition in November 2026. Development continues.
+    </div>
+  </div>
+
+  <section class="inner-section">
+    <h2>Behind the development of Scratch</h2>
+    <p>
+      I handle the full development lifecycle for Scratch. That includes game
+      design, interaction systems, physics and multiplayer networking. I also
+      built the procedural table geometry. The game is built around
+      controller-free hand tracking.
+    </p>
+    <p>
+      Modular table generation is a later technical piece of the same project.
+      Dedicated screenshots for that system will be added when they are ready.
+    </p>
+  </section>
+
+  <section class="inner-section">
+    <h2>Screenshots</h2>
+    <div class="scratch-cloud" data-scratch-cloud>
+      <button
+        class="scratch-shot scratch-shot-1"
+        type="button"
+        data-scratch-shot
+        data-src="/scratch/logo.jpg"
+        data-alt="Scratch logo made from lettered balls on a pool table"
+        data-caption="Scratch logo"
+        aria-label="Open Scratch logo"
+      >
+        <img src="/scratch/logo.jpg" alt="Scratch logo made from lettered balls on a pool table" width="1920" height="1280" loading="lazy" decoding="async" />
+        <span>Scratch logo</span>
+      </button>
+      <button
+        class="scratch-shot scratch-shot-2"
+        type="button"
+        data-scratch-shot
+        data-src="/scratch/hand-tracking.jpg"
+        data-alt="Tracked hand reaching toward the cue ball on a Scratch table"
+        data-caption="Hand tracking"
+        aria-label="Open Scratch hand tracking"
+      >
+        <img src="/scratch/hand-tracking.jpg" alt="Tracked hand reaching toward the cue ball on a Scratch table" width="1920" height="1280" loading="lazy" decoding="async" />
+        <span>Hand tracking</span>
+      </button>
+      <button
+        class="scratch-shot scratch-shot-3"
+        type="button"
+        data-scratch-shot
+        data-src="/scratch/jump-shot.jpg"
+        data-alt="Scratch jump shot with a tracked hand, cue line, and raised cue ball"
+        data-caption="Jump shot"
+        aria-label="Open Scratch jump shot"
+      >
+        <img src="/scratch/jump-shot.jpg" alt="Scratch jump shot with a tracked hand, cue line, and raised cue ball" width="1920" height="1280" loading="lazy" decoding="async" />
+        <span>Jump shot</span>
+      </button>
+      <button
+        class="scratch-shot scratch-shot-4"
+        type="button"
+        data-scratch-shot
+        data-src="/scratch/roguelike.jpg"
+        data-alt="Scratch trading card bar with Lucky Seven, Double Trouble, and Golden Hour upgrades"
+        data-caption="Roguelike upgrades"
+        aria-label="Open Scratch roguelike upgrades"
+      >
+        <img src="/scratch/roguelike.jpg" alt="Scratch trading card bar with Lucky Seven, Double Trouble, and Golden Hour upgrades" width="1920" height="1280" loading="lazy" decoding="async" />
+        <span>Roguelike upgrades</span>
+      </button>
+      <button
+        class="scratch-shot scratch-shot-5"
+        type="button"
+        data-scratch-shot
+        data-src="/scratch/level-editing.jpg"
+        data-alt="Scratch level editor with a rail, balls, and a tracked hand placing a piece"
+        data-caption="Level editing"
+        aria-label="Open Scratch level editing"
+      >
+        <img src="/scratch/level-editing.jpg" alt="Scratch level editor with a rail, balls, and a tracked hand placing a piece" width="1920" height="1280" loading="lazy" decoding="async" />
+        <span>Level editing</span>
+      </button>
+      <button
+        class="scratch-shot scratch-shot-6"
+        type="button"
+        data-scratch-shot
+        data-src="/scratch/table-shapes.jpg"
+        data-alt="Scratch sandbox menu with table shapes and a three-pocket circular table"
+        data-caption="Table shapes and menus"
+        aria-label="Open Scratch table shapes and menus"
+      >
+        <img src="/scratch/table-shapes.jpg" alt="Scratch sandbox menu with table shapes and a three-pocket circular table" width="1920" height="1280" loading="lazy" decoding="async" />
+        <span>Table shapes and menus</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="inner-section">
+    <h2>Trailer</h2>
+    <p>
+      Watch the trailer on <a href="https://youtu.be/D-BMnLVRW3c">YouTube</a>.
+    </p>
+    <figure class="work-trailer" data-trailer data-trailer-grow tabindex="0">
+      <div class="trailer-frame">
+        <div class="trailer-stage">
+          <div data-trailer-mount></div>
+          <button class="trailer-poster" type="button" data-trailer-poster aria-label="Play Scratch trailer">
+            <img
+              src="https://i.ytimg.com/vi/D-BMnLVRW3c/hqdefault.jpg"
+              alt="Scratch trailer poster showing mixed reality pool gameplay"
+              width="480"
+              height="360"
+            />
+            <span class="trailer-play">Play trailer</span>
+          </button>
+          <button class="trailer-hit" type="button" data-trailer-hit hidden aria-label="Pause trailer"></button>
+          <button class="trailer-resume" type="button" data-trailer-resume hidden aria-label="Play trailer">
+            <span class="trailer-play">Play trailer</span>
+          </button>
+        </div>
+        <div class="trailer-controls" data-trailer-controls hidden>
+          <button class="trailer-icon" type="button" data-trailer-toggle aria-label="Play trailer">
+            <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4.2 2.6v10.8L13.4 8 4.2 2.6z"></path>
+            </svg>
+            <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 3h2.6v10H4zm5.4 0H12v10H9.4z"></path>
+            </svg>
+          </button>
+          <input
+            class="trailer-seek"
+            data-trailer-seek
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            aria-label="Trailer progress"
+          />
+          <span data-trailer-time>0:00 / 0:00</span>
+          <button class="trailer-icon" type="button" data-trailer-mute aria-label="Mute trailer">
+            <svg class="icon-sound" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2.4 6.1h2.3L8 3.4v9.2L4.7 9.9H2.4V6.1z"></path>
+              <path d="M9.7 6.5a2.4 2.4 0 0 1 0 3"></path>
+              <path d="M11.2 4.4a4.4 4.4 0 0 1 0 7.2"></path>
+            </svg>
+            <svg class="icon-muted" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2.4 6.1h2.3L8 3.4v9.2L4.7 9.9H2.4V6.1z"></path>
+              <path d="M10.2 6.1 13.4 9.9M13.4 6.1 10.2 9.9"></path>
+            </svg>
+          </button>
+          <button class="trailer-icon" type="button" data-trailer-full aria-label="Play trailer fullscreen">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <figcaption class="trailer-title">Scratch | Mixed Reality Pool Roguelike</figcaption>
+    </figure>
+  </section>
+
+  <section class="inner-section">
+    <h2>Related services</h2>
+    <p>
+      <a href="/services/vr-xr-development/">Explore my freelance VR and Unity development services</a>
+    </p>
+  </section>
+
+  <ContactBand
+    title="Discuss an XR project"
+    copy="If you need a freelance Unity developer or Meta Quest work, I can talk through the interaction, the platform and the first playable milestone."
+    primaryLabel="Discuss an XR project"
+    secondaryHref="https://github.com/GustavoGarufi"
+    secondaryLabel="Gustavo Garufi on GitHub"
+  />
+
+  <div class="scratch-gallery" data-scratch-gallery hidden>
+    <button class="scratch-gallery-close" type="button" data-scratch-gallery-close aria-label="Close gallery">
+      Close
+    </button>
+    <button class="scratch-gallery-nav scratch-gallery-prev" type="button" data-scratch-gallery-prev aria-label="Previous image">
+      ‹
+    </button>
+    <figure class="scratch-gallery-frame">
+      <img data-scratch-gallery-image alt="" />
+      <figcaption data-scratch-gallery-caption></figcaption>
+    </figure>
+    <button class="scratch-gallery-nav scratch-gallery-next" type="button" data-scratch-gallery-next aria-label="Next image">
+      ›
+    </button>
+  </div>
+</InnerLayout>
+
+<script>
+  import { initScratchGallery } from "../../scripts/scratch-gallery";
+  import { initTrailer } from "../../scripts/trailer";
+
+  initScratchGallery();
+  initTrailer();
+</script>

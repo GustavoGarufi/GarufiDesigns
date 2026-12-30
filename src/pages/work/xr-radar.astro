@@ -1,0 +1,302 @@
+---
+import InnerLayout from "../../layouts/InnerLayout.astro";
+import ContactBand from "../../components/ContactBand.astro";
+import { pageByPath, site } from "../../data/site";
+
+const page = pageByPath("/work/xr-radar/");
+const shots = [
+  {
+    src: "/xr-radar/overview.jpg",
+    alt: "XR Radar Overview with catalog metrics, a lookout list, and contribution leads",
+    caption: "Overview",
+    width: 1440,
+    height: 1200,
+  },
+  {
+    src: "/xr-radar/account.jpg",
+    alt: "XR Radar account page for mrdoob with identity, owned repositories, and commit contributions",
+    caption: "Account page",
+    width: 1440,
+    height: 1200,
+  },
+  {
+    src: "/xr-radar/account-graph.jpg",
+    alt: "XR Radar Developer network graph for the mrdoob account",
+    caption: "Developer network",
+    width: 1440,
+    height: 1200,
+  },
+  {
+    src: "/xr-radar/project.jpg",
+    alt: "XR Radar project page for mrdoob/three.js with stored metrics, signals, and a growth chart",
+    caption: "Project page",
+    width: 1440,
+    height: 1200,
+  },
+  {
+    src: "/xr-radar/contribute.jpg",
+    alt: "XR Radar Contribute opportunity board with labels, languages, topics, assignment, and score",
+    caption: "Contribute",
+    width: 1440,
+    height: 1200,
+  },
+  {
+    src: "/xr-radar/emerging.jpg",
+    alt: "XR Radar Emerging discovery with presets, coverage summary, and project cards",
+    caption: "Emerging",
+    width: 1440,
+    height: 1200,
+  },
+  {
+    src: "/xr-radar/analytics.jpg",
+    alt: "XR Radar Analytics with language and license counts from the public catalog",
+    caption: "Analytics",
+    width: 1440,
+    height: 1200,
+  },
+  {
+    src: "/xr-radar/compare.jpg",
+    alt: "XR Radar Compare view of mrdoob/three.js and pocket-xr/pocket-xr using stored facts",
+    caption: "Compare",
+    width: 1440,
+    height: 1200,
+  },
+  {
+    src: "/xr-radar/library.jpg",
+    alt: "XR Radar Library with starred projects stored in the browser",
+    caption: "Library",
+    width: 1440,
+    height: 1100,
+  },
+];
+---
+
+<InnerLayout
+  title={page.title}
+  description={page.description}
+  path={page.path}
+  ogImage={page.ogImage}
+  ogType="article"
+  current="/work/xr-radar/"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "XR Radar", path: page.path },
+  ]}
+  schemaNodes={[
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.garufidesigns.com/work/xr-radar/#app",
+      name: "XR Radar",
+      description: page.description,
+      url: "https://www.garufidesigns.com/work/xr-radar/",
+      author: { "@id": site.ids.person },
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Web",
+      codeRepository: "https://github.com/GustavoGarufi/xr-radar",
+      image: shots.map((shot) => `https://www.garufidesigns.com${shot.src}`),
+    },
+  ]}
+>
+  <p class="inner-kicker">Self-hosted discovery and analytics platform</p>
+  <h1>XR Radar, a catalog of public XR software</h1>
+  <p class="inner-lead">
+    XR Radar is an independently developed software discovery and analytics
+    platform. I designed, built, and run it. It is currently self-hosted. The
+    source is publicly available on GitHub.
+  </p>
+
+  <div class="fact-grid fact-grid-3">
+    <div class="fact-card">
+      <strong>Stack</strong>
+      Laravel · Python FastAPI · PostgreSQL · Docker Compose · Blade · Vite · Chart.js
+    </div>
+    <div class="fact-card">
+      <strong>What it includes</strong>
+      Overview, project and account directories, a Developer network graph, Contribute, Emerging, Analytics, Library, Compare, and Get started.
+    </div>
+    <div class="fact-card">
+      <strong>Source and hosting</strong>
+      Publicly available source code. No license file is published. The project is self-hosted. There is no public live service.
+    </div>
+  </div>
+
+  <section class="inner-section">
+    <h2>Purpose</h2>
+    <p>
+      XR Radar collects public GitHub metadata for XR software, stores the
+      observations behind the catalog, and lets a reader inspect projects,
+      accounts, contribution opportunities, and historical change. Missing
+      history stays blank or appears as a dash. Maintenance signals are not
+      treated as a quality score.
+    </p>
+    <p>
+      I designed, built, and run the collector, Laravel application, public UI,
+      collection pipeline, tests, and local Docker Compose stack.
+    </p>
+  </section>
+
+  <section class="inner-section">
+    <h2>Architecture</h2>
+    <p>
+      Laravel owns persistence, scheduling, publication policy, the public UI,
+      the read-only <code>/api/v1</code> API, and Filament administration. The
+      Python FastAPI collector talks to GitHub or synthetic fixtures and never
+      opens the database. The browser talks only to Laravel. Workers call the
+      collector on the Compose network. GitHub credentials stay in the
+      collector.
+    </p>
+    <figure class="architecture-figure">
+      <svg viewBox="0 0 720 280" role="img" aria-labelledby="xr-arch-title xr-arch-desc">
+        <title id="xr-arch-title">XR Radar service boundaries</title>
+        <desc id="xr-arch-desc">
+          Browser talks to Laravel. Laravel scheduler and worker call the Python collector. The collector reads GitHub or fixtures. Laravel stores catalog data in PostgreSQL.
+        </desc>
+        <rect x="16" y="28" width="120" height="56" rx="4"></rect>
+        <text x="76" y="61" text-anchor="middle">Browser</text>
+        <rect x="196" y="28" width="150" height="56" rx="4"></rect>
+        <text x="271" y="54" text-anchor="middle">Laravel web</text>
+        <text x="271" y="72" text-anchor="middle">UI, API, admin</text>
+        <rect x="196" y="112" width="150" height="56" rx="4"></rect>
+        <text x="271" y="138" text-anchor="middle">Scheduler</text>
+        <text x="271" y="156" text-anchor="middle">and queue worker</text>
+        <rect x="406" y="112" width="150" height="56" rx="4"></rect>
+        <text x="481" y="138" text-anchor="middle">FastAPI collector</text>
+        <text x="481" y="156" text-anchor="middle">GitHub or fixtures</text>
+        <rect x="196" y="196" width="150" height="56" rx="4"></rect>
+        <text x="271" y="229" text-anchor="middle">PostgreSQL</text>
+        <rect x="576" y="112" width="128" height="56" rx="4"></rect>
+        <text x="640" y="145" text-anchor="middle">GitHub / fixtures</text>
+        <path d="M136 56 H196"></path>
+        <path d="M271 84 V112"></path>
+        <path d="M346 140 H406"></path>
+        <path d="M556 140 H576"></path>
+        <path d="M271 168 V196"></path>
+      </svg>
+      <figcaption>
+        Architecture based on the public XR Radar repository and its
+        documentation. This is a diagram, not a screenshot of a hosted service.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="inner-section">
+    <h2>Collection, recovery and analytics</h2>
+    <p>
+      The collector contract covers search, repository refresh, languages,
+      releases, issues, pull requests, community profiles, compatibility facts,
+      contributors, and account lookups. Laravel dispatches due work every
+      minute, keeps lease recovery, and records discovery candidates before
+      accepting XR-relevant repositories.
+    </p>
+    <p>
+      Collection uses separate core and search budgets, persisted GitHub
+      cooldowns, and retries with backoff. A failed refresh keeps the last good
+      record. After a restart, recovery reclaims expired leases and continues
+      delayed work.
+    </p>
+    <p>
+      Historical analytics use stored observations. Seven-day ranking needs two
+      valid samples on dates seven days apart. Days with no observation stay
+      gaps. Account pages include a Developer network graph built from stored
+      relationship evidence. Contribute is an opportunity board of stored open
+      issues. Emerging is a discovery view with presets and coverage-aware
+      growth.
+    </p>
+  </section>
+
+  <section class="inner-section">
+    <h2>Admin, tests and local setup</h2>
+    <p>
+      Filament administration covers operations, pause and resume, and catalog
+      review. There is no public registration. Automated tests cover the
+      collector, the Laravel application, the collector contract, and a
+      disposable PostgreSQL integration database. GitHub Actions runs the
+      collector and Laravel suites.
+    </p>
+    <p>
+      Docker Compose starts the web app, queue worker, scheduler, collector,
+      and PostgreSQL. The offline demo uses synthetic fixtures and labels that
+      data as demo data. Live collection is a separate local mode and still
+      runs on the self-hosted stack.
+    </p>
+    <p>
+      Source: <a href="https://github.com/GustavoGarufi/xr-radar">GitHub repository</a>.
+      Read the <a href="https://github.com/GustavoGarufi/xr-radar/blob/main/README.md">README</a>,
+      <a href="https://github.com/GustavoGarufi/xr-radar/blob/main/docs/architecture.md">architecture docs</a>,
+      and <a href="https://github.com/GustavoGarufi/xr-radar/blob/main/docs/setup.md">setup instructions</a>.
+    </p>
+  </section>
+
+  <section class="inner-section">
+    <h2>Screenshots</h2>
+    <p>
+      These captures come from a self-hosted live catalog using collected
+      GitHub data. They are not the synthetic offline demo fixtures used in the
+      repository README. Open any image to move through the gallery.
+    </p>
+    <div class="scratch-cloud scratch-cloud-ui" data-scratch-cloud>
+      {
+        shots.map((shot, index) => (
+          <button
+            class={`scratch-shot scratch-shot-${index + 1}`}
+            type="button"
+            data-scratch-shot
+            data-src={shot.src}
+            data-alt={shot.alt}
+            data-caption={shot.caption}
+            aria-label={`Open XR Radar ${shot.caption}`}
+          >
+            <img
+              src={shot.src}
+              alt={shot.alt}
+              width={shot.width}
+              height={shot.height}
+              loading="lazy"
+              decoding="async"
+            />
+            <span>{shot.caption}</span>
+          </button>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="inner-section">
+    <h2>Related services</h2>
+    <p>
+      <a href="/services/full-stack-development/">Explore my freelance Laravel and full-stack development services</a>
+      {" · "}
+      <a href="/services/business-automation/">Explore business automation and API integration</a>
+    </p>
+  </section>
+
+  <ContactBand
+    title="Discuss a catalog or data project"
+    copy="If you need a Laravel application, a Python collector, or a public catalog with stored facts, I can talk through the first useful version."
+    primaryLabel="Discuss a project"
+    secondaryHref="https://github.com/GustavoGarufi/xr-radar"
+    secondaryLabel="XR Radar on GitHub"
+  />
+
+  <div class="scratch-gallery" data-scratch-gallery hidden>
+    <button class="scratch-gallery-close" type="button" data-scratch-gallery-close aria-label="Close gallery">
+      Close
+    </button>
+    <button class="scratch-gallery-nav scratch-gallery-prev" type="button" data-scratch-gallery-prev aria-label="Previous image">
+      ‹
+    </button>
+    <figure class="scratch-gallery-frame">
+      <img data-scratch-gallery-image alt="" />
+      <figcaption data-scratch-gallery-caption></figcaption>
+    </figure>
+    <button class="scratch-gallery-nav scratch-gallery-next" type="button" data-scratch-gallery-next aria-label="Next image">
+      ›
+    </button>
+  </div>
+</InnerLayout>
+
+<script>
+  import { initScratchGallery } from "../../scripts/scratch-gallery";
+
+  initScratchGallery();
+</script>

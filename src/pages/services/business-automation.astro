@@ -1,0 +1,150 @@
+---
+import InnerLayout from "../../layouts/InnerLayout.astro";
+import FaqList from "../../components/FaqList.astro";
+import ContactBand from "../../components/ContactBand.astro";
+import { pageByPath, site } from "../../data/site";
+
+const page = pageByPath("/services/business-automation/");
+const faqs = [
+  {
+    question: "What does a Python automation developer usually deliver?",
+    answer:
+      "Typical work includes collecting data from APIs or files, then validating records and running scheduled processing. I store the results and produce reports or alerts. A Laravel interface can sit beside the pipeline when operators need to review the data.",
+  },
+  {
+    question: "Can you handle web scraping and data collection?",
+    answer:
+      "Yes, where the source and the terms of use allow it. I also collect data from APIs and files, then validate records before anything is written.",
+  },
+  {
+    question: "Can you work as an API integration developer on an existing system?",
+    answer:
+      "Yes. I integrate REST APIs and OpenAPI-described services into existing applications, including Laravel backends that need a reliable data feed.",
+  },
+  {
+    question: "Do you work remotely with international teams?",
+    answer:
+      "Yes. I am based in Malta and Italy. Remote automation and integration work is available worldwide.",
+  },
+];
+---
+
+<InnerLayout
+  title={page.title}
+  description={page.description}
+  path={page.path}
+  ogImage={page.ogImage}
+  current="/services/"
+  clientRouter
+  slideTransition
+  backHref="/services/"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services/" },
+    { name: "Business automation", path: page.path },
+  ]}
+  schemaNodes={[
+    {
+      "@type": "Service",
+      "@id": "https://www.garufidesigns.com/services/business-automation/#service",
+      name: "Business automation and API integration",
+      serviceType: "Python automation and API integration",
+      description: page.description,
+      url: "https://www.garufidesigns.com/services/business-automation/",
+      provider: { "@id": site.ids.organization },
+      areaServed: [...site.areaServed],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    },
+  ]}
+>
+  <p class="inner-kicker">Service</p>
+  <h1>Python automation and API integration</h1>
+  <p class="inner-lead">
+    I build automation that collects, checks and processes data on a schedule,
+    so operators can see what ran and what was written. The systems include
+    controls to reverse a run or report on the result.
+  </p>
+
+  <div class="fact-grid fact-grid-3">
+    <div class="fact-card">
+      <strong>Technologies</strong>
+      Python · Laravel · OpenAPI · SQL · Docker · GitHub Actions · CI/CD · Automated testing
+    </div>
+    <div class="fact-card">
+      <strong>Project types</strong>
+      Web scraping, data collection, background jobs and reporting.
+    </div>
+    <div class="fact-card">
+      <strong>Availability</strong>
+      {site.geographyShort}
+    </div>
+  </div>
+
+  <section class="inner-section">
+    <h2>Automation that operations teams can trust</h2>
+    <ul>
+      <li>Ingestion from APIs, files and permitted web sources. Schema checks run before records are written.</li>
+      <li>Background processing and scheduled jobs.</li>
+      <li>Database storage and reporting or alerting.</li>
+      <li>Containerized deployment and automated tests where the project needs them.</li>
+      <li>Administrative interfaces in Laravel or Filament when operators need to review the data.</li>
+    </ul>
+  </section>
+
+  <section class="inner-section">
+    <h2>See the automation work in public</h2>
+    <p>
+      XR Radar is a self-hosted discovery and analytics platform with publicly available source code. It
+      collects GitHub metadata with a Python collector, stores observations in
+      PostgreSQL, and serves a Laravel public UI, a read-only API, and Filament
+      administration. Missing history stays blank or appears as a dash.
+      Maintenance signals are not treated as a quality score.
+    </p>
+    <div class="media-row">
+      <figure>
+        <img
+          src="/xr-radar/overview.jpg"
+          alt="XR Radar Overview with catalog metrics, a lookout list, and contribution leads"
+          width="1440"
+          height="1200"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Catalog overview in XR Radar</figcaption>
+      </figure>
+      <figure>
+        <img
+          src="/xr-radar/analytics.jpg"
+          alt="XR Radar Analytics with language and license counts from the public catalog"
+          width="1440"
+          height="1200"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Stored catalog facts in Analytics</figcaption>
+      </figure>
+    </div>
+    <p>
+      The full write-up and more screenshots are on the{" "}
+      <a href="/work/xr-radar/">XR Radar case study</a>. The source is on{" "}
+      <a href="https://github.com/GustavoGarufi/xr-radar">GitHub</a>.
+    </p>
+  </section>
+
+  <FaqList items={faqs} />
+
+  <ContactBand
+    title="Discuss an automation project"
+    copy="Tell me the data sources, the checks you need and whether operators should review the results in an admin interface."
+    primaryLabel="Discuss an automation project"
+    secondaryHref="/work/xr-radar/"
+    secondaryLabel="Read the XR Radar case study"
+  />
+</InnerLayout>

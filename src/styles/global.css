@@ -17,6 +17,7 @@ html {
   background: var(--color-ink);
   color: var(--color-bone);
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
   overflow-x: clip;
 }
 

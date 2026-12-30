@@ -1,0 +1,27 @@
+---
+interface Faq {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  items: Faq[];
+}
+
+const { items } = Astro.props;
+---
+
+<section class="faq-list" aria-labelledby="faq-title">
+  <p class="inner-kicker">FAQ</p>
+  <h2 id="faq-title">Questions clients usually ask</h2>
+  {
+    items.map((item) => (
+      <article class="faq-item">
+        <h3>{item.question}</h3>
+        <div class="faq-answer">
+          <p>{item.answer}</p>
+        </div>
+      </article>
+    ))
+  }
+</section>

@@ -2,7 +2,7 @@
 
 Static portfolio for [www.garufidesigns.com](https://www.garufidesigns.com).
 
-This branch is a design prototype. Production remains on `gh-pages` until a rebuild is approved.
+This branch is the current portfolio source. Production is published from the `gh-pages` branch.
 
 ## Local preview
 
@@ -24,6 +24,17 @@ The build writes static files to `dist/`, including `CNAME` for the custom domai
 
 ## Deployment
 
-GitHub Pages currently publishes the `gh-pages` branch. Do not change that source, and do not publish this prototype to `gh-pages`, until the rebuild is approved.
+GitHub Pages publishes the `gh-pages` branch. Keep `CNAME` as `www.garufidesigns.com`.
 
 The workflow in `.github/workflows/build.yml` only builds the site and stores the output as an artifact.
+
+## SEO and GEO checks
+
+After a production build:
+
+```bash
+npm run build
+npm run seo-check
+```
+
+`public/llms.txt` is an experimental overview for assistants. Google Search does not use it as a ranking mechanism.

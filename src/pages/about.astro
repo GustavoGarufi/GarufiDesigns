@@ -1,0 +1,134 @@
+---
+import InnerLayout from "../layouts/InnerLayout.astro";
+import ContactBand from "../components/ContactBand.astro";
+import LineIcon from "../components/LineIcon.astro";
+import { pageByPath, site } from "../data/site";
+
+const page = pageByPath("/about/");
+---
+
+<InnerLayout
+  title={page.title}
+  description={page.description}
+  path={page.path}
+  ogImage={page.ogImage}
+  pageType="ProfilePage"
+  current="/about/"
+  siteString
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about/" },
+  ]}
+>
+  <section class="inner-string-section">
+  <p class="inner-kicker">About</p>
+  <h1>Software engineering, from the web to virtual reality.</h1>
+  <p class="inner-lead">
+    I'm Gustavo Garufi, an independent software developer and the founder of
+    Garufi Designs.
+  </p>
+
+  <div class="info-grid info-grid-2">
+    <div class="info-card">
+      <LineIcon name="role" />
+      <div class="info-card-copy">
+        <strong>Role</strong>
+        <p>Founder and software developer at Garufi Designs.</p>
+      </div>
+    </div>
+    <div class="info-card">
+      <LineIcon name="experience" />
+      <div class="info-card-copy">
+        <strong>Experience</strong>
+        <p>Nearly eight years of commercial software development, plus independent full-stack, catalog, Unity and XR work.</p>
+      </div>
+    </div>
+    <div class="info-card">
+      <LineIcon name="availability" />
+      <div class="info-card-copy">
+        <strong>Availability</strong>
+        <p>{site.availabilityShort}</p>
+      </div>
+    </div>
+    <div class="info-card">
+      <LineIcon name="location" />
+      <div class="info-card-copy">
+        <strong>Location</strong>
+        <p>{site.geographyShort}</p>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <section class="inner-section inner-string-section">
+    <h2>Background</h2>
+    <p>
+      My journey into software development began in 2015. While studying
+      computer engineering, I experimented with web design, freelance projects
+      and design competitions. That creative interest gradually became a career
+      building and maintaining commercial software.
+    </p>
+    <p>
+      Over nearly eight years of commercial development, the work moved from
+      bespoke WordPress platforms and legacy website modernization into
+      full-stack applications and API integrations. Later projects added
+      automated data processing and business intelligence tools.
+    </p>
+    <p>
+      I'm particularly interested in solving complex technical problems and
+      designing maintainable software. I like taking ownership of a project
+      from concept through to testing and deployment.
+    </p>
+    <p>
+      Alongside my commercial experience, I've expanded into independent game
+      and XR development. My current project,{" "}
+      <a href="/work/scratch/">Scratch</a>, explores hand-tracked virtual
+      reality through physics-driven billiards, multiplayer gameplay and
+      procedural environments. I also designed, built, and run{" "}
+      <a href="/work/xr-radar/">XR Radar</a>, a self-hosted discovery and
+      analytics platform with publicly available source code.
+    </p>
+  </section>
+
+  <section class="inner-section inner-string-section">
+    <h2>How I work</h2>
+    <p>
+      I've spent several years working remotely within distributed
+      international teams. I'm comfortable taking ownership of technical
+      projects and working independently across geographical boundaries.
+    </p>
+    <p>
+      Through Garufi Designs, I offer freelance software development, ongoing
+      B2B contracts and technical consultancy. I'm equally interested in
+      longer-term opportunities as part of an established engineering team.
+    </p>
+  </section>
+
+  <section class="inner-section inner-string-section">
+    <h2>Working internationally</h2>
+    <p>
+      I'm based in Malta and Italy. I collaborate remotely with clients and
+      development teams worldwide. I'm also open to travelling across the
+      European Union for on-site engagements by arrangement.
+    </p>
+  </section>
+
+  <section class="inner-section inner-string-section">
+    <h2>Public profiles</h2>
+    <ul>
+      <li><a href={site.profiles.linkedin}>LinkedIn profile for Gustavo Garufi</a></li>
+      <li><a href={site.profiles.github}>GitHub profile for GustavoGarufi</a></li>
+      <li><a href={site.profiles.cv}>CV PDF</a></li>
+      <li><a href="/work/scratch/">Scratch case study</a></li>
+      <li><a href="/work/xr-radar/">XR Radar case study</a></li>
+    </ul>
+  </section>
+
+  <ContactBand
+    title="Work directly with me"
+    copy="Whether you are hiring a contractor or looking for a senior engineer, I am glad to talk through the fit."
+    primaryLabel="Contact Gustavo Garufi"
+    secondaryHref="/services/"
+    secondaryLabel="View services"
+  />
+</InnerLayout>

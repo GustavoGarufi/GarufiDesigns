@@ -1,0 +1,209 @@
+---
+import InnerLayout from "../../layouts/InnerLayout.astro";
+import ContactBand from "../../components/ContactBand.astro";
+import LineIcon from "../../components/LineIcon.astro";
+import { pageByPath } from "../../data/site";
+
+const page = pageByPath("/services/");
+---
+
+<InnerLayout
+  title={page.title}
+  description={page.description}
+  path={page.path}
+  ogImage={page.ogImage}
+  current="/services/"
+  siteString
+  clientRouter
+  slideTransition
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services/" },
+  ]}
+>
+  <section class="inner-string-section">
+  <p class="inner-kicker">Services</p>
+  <h1>Freelance software development services</h1>
+  <p class="inner-lead">
+    Garufi Designs is an independent studio operated by Gustavo Garufi. The
+    work covers full-stack applications, backend services and APIs, business
+    automation and data engineering, and architecture and modernization.
+    Unity, VR and XR are additional capabilities.
+  </p>
+  <p class="inner-lead inner-lead-follow">
+    Whether you're starting a new project, improving an existing application
+    or looking for an experienced developer to complement your team, I offer
+    flexible engineering support. The work is backed by nearly eight years of
+    commercial software development.
+  </p>
+
+  <div class="info-grid info-grid-feature">
+    <div class="info-card">
+      <LineIcon name="collaboration" />
+      <div class="info-card-copy">
+        <strong>Direct collaboration</strong>
+        <p>Work directly with Gustavo Garufi, founder of Garufi Designs and an independent full-stack software developer.</p>
+      </div>
+    </div>
+    <div class="info-card">
+      <LineIcon name="engagements" />
+      <div class="info-card-copy">
+        <strong>Flexible engagements</strong>
+        <p>Project work, ongoing B2B contracts, technical consultancy and remote software engineering roles.</p>
+      </div>
+    </div>
+    <div class="info-card">
+      <LineIcon name="worldwide" />
+      <div class="info-card-copy">
+        <strong>Worldwide availability</strong>
+        <p>Based in Malta and Italy. Remote worldwide. EU on-site by arrangement.</p>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <section class="inner-section service-cards-section inner-string-section" aria-labelledby="service-list-title">
+    <p class="inner-kicker">Service details</p>
+    <h2 id="service-list-title">Explore each service</h2>
+  <div class="service-row">
+    <a class="service-card" href="/services/full-stack-development/">
+      <h3>Full-stack development</h3>
+      <p>Custom web applications, backend services and APIs that connect cleanly to the systems you already run.</p>
+      <span class="service-card-cta">
+        Explore full-stack development
+        <span class="service-card-arrow" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="16" height="16" focusable="false">
+            <path d="M5.8 3.4 10.4 8 5.8 12.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </span>
+      </span>
+    </a>
+    <a class="service-card" href="/services/business-automation/">
+      <h3>Business automation</h3>
+      <p>Python workflows that collect, check and process business data, then report on what changed.</p>
+      <span class="service-card-cta">
+        Explore business automation
+        <span class="service-card-arrow" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="16" height="16" focusable="false">
+            <path d="M5.8 3.4 10.4 8 5.8 12.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </span>
+      </span>
+    </a>
+    <a class="service-card" href="/services/wordpress-development/">
+      <h3>WordPress development</h3>
+      <p>Custom themes, plugins and migrations for sites that need more than an off-the-shelf setup.</p>
+      <span class="service-card-cta">
+        Explore WordPress development
+        <span class="service-card-arrow" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="16" height="16" focusable="false">
+            <path d="M5.8 3.4 10.4 8 5.8 12.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </span>
+      </span>
+    </a>
+    <a class="service-card" href="/services/vr-xr-development/">
+      <h3>VR and XR development</h3>
+      <p>Additional capability: immersive Meta Quest experiences with Unity, hand tracking, multiplayer and physics-driven gameplay.</p>
+      <span class="service-card-cta">
+        Explore VR and XR development
+        <span class="service-card-arrow" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="16" height="16" focusable="false">
+            <path d="M5.8 3.4 10.4 8 5.8 12.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </span>
+      </span>
+    </a>
+  </div>
+  </section>
+
+  <section class="inner-section inner-string-section" aria-labelledby="review-title">
+    <h2 id="review-title">Technical review and modernization</h2>
+    <p>
+      I also take software audits, legacy modernization, AI-generated code
+      review and remediation, maintainability work, and automated testing.
+      The aim is a clearer picture of the current system and a practical next
+      step, without claiming results that have not been measured.
+    </p>
+  </section>
+
+  <section class="inner-section experience-section inner-string-section" aria-labelledby="experience-title">
+    <h2 id="experience-title">Experience behind the work</h2>
+    <p>
+      I bring nearly eight years of commercial software development to client
+      projects. That work covers WordPress, PHP, Laravel, Python automation
+      and API-connected applications. Alongside it, I design and build
+      independent Unity, XR and catalog projects.
+    </p>
+    <div class="experience-grid">
+      <article>
+        <h3>Commercial software development</h3>
+        <p>
+          Production work at Highlight Media Group and Finwiz. That includes
+          website migrations, custom WordPress, Laravel applications, data
+          services, Docker deployments and automated testing.
+        </p>
+        <p><a href="/about/">Read the professional profile</a></p>
+      </article>
+      <article>
+        <h3>Independent Unity and XR work</h3>
+        <p>
+          Scratch is my public VR billiards project for Meta Quest, with
+          screenshots and a trailer. It shows the interaction, physics and
+          multiplayer work behind the XR service.
+        </p>
+        <p><a href="/work/scratch/">Open the Scratch case study</a></p>
+      </article>
+      <article>
+        <h3>XR Radar</h3>
+        <p>
+          XR Radar is a self-hosted discovery and analytics platform with
+          publicly available source code. It collects GitHub metadata with a Python collector,
+          stores observations in PostgreSQL, and serves a Laravel public UI,
+          a read-only API, and Filament administration.
+        </p>
+        <p><a href="/work/xr-radar/">Open the XR Radar case study</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="inner-section inner-string-section" aria-labelledby="ownership-title">
+    <h2 id="ownership-title">How I work with clients and teams</h2>
+    <div class="info-grid info-grid-2 info-grid-feature">
+      <div class="info-card">
+        <LineIcon name="ownership" />
+        <div class="info-card-copy">
+          <strong>Independent project ownership</strong>
+          <p>I take projects from requirements and technical planning through implementation, testing and delivery.</p>
+        </div>
+      </div>
+      <div class="info-card">
+        <LineIcon name="remote" />
+        <div class="info-card-copy">
+          <strong>Remote-first collaboration</strong>
+          <p>Years of independent work within distributed international development teams.</p>
+        </div>
+      </div>
+      <div class="info-card">
+        <LineIcon name="engineering" />
+        <div class="info-card-copy">
+          <strong>Engineering beyond implementation</strong>
+          <p>A focus on maintainability, automated testing and reliable integrations.</p>
+        </div>
+      </div>
+      <div class="info-card">
+        <LineIcon name="projects" />
+        <div class="info-card-copy">
+          <strong>New and existing projects</strong>
+          <p>Comfortable starting from a blank repository or contributing to an established codebase.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ContactBand
+    title="Need a freelance software developer?"
+    copy="Share the product and the current stack. Tell me the kind of support you want. I can help with a defined project, ongoing development or a remote engineering role."
+    primaryLabel="Discuss a project"
+  />
+</InnerLayout>

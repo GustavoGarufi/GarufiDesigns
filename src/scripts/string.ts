@@ -12,10 +12,51 @@ type Node = {
   vy: number;
 };
 
-const SECTION_SELECTOR =
+const HOME_SECTION_SELECTOR =
   ".hero, #work, #scratch, #career, .capabilities, .services, #contact";
-const CARD_SELECTOR = ".work-panel, .scratch-stack .scratch-layer, .hero-portrait, .hero-collage";
+const INNER_SECTION_SELECTOR = ".inner-string-section";
+const CARD_SELECTOR =
+  ".work-panel, .scratch-stack .scratch-layer, .hero-portrait, .hero-collage, .info-card, .fact-card, .service-card, .contact-card, .contact-band, .experience-grid > article";
+const INNER_BOX_SELECTOR = ".contact-band, .info-grid, .fact-grid, .service-row";
 const TEXT_SELECTOR = "h1, h2, h3, p, li, dt, dd, a";
+
+function sectionSelector() {
+  return document.querySelector(HOME_SECTION_SELECTOR)
+    ? HOME_SECTION_SELECTOR
+    : INNER_SECTION_SELECTOR;
+}
+
+function isInnerStringPage() {
+  return !document.querySelector(HOME_SECTION_SELECTOR) && !!document.querySelector(INNER_SECTION_SELECTOR);
+}
+
+function routeBounds() {
+  const width = document.documentElement.clientWidth;
+  if (!isInnerStringPage()) {
+    const gutter = width < 900 ? 15 : 28;
+    return {
+      width,
+      left: gutter,
+      right: width - gutter,
+      thickness: width < 900 ? 8 : 11,
+      clearance: 18,
+    };
+  }
+
+  const main = document.querySelector<HTMLElement>(".inner-main");
+  const box = main
+    ? pageRect(main)
+    : { left: 20, right: width - 20, top: 0, bottom: 0 };
+  const pad = width < 900 ? 9 : 24;
+  const edge = width < 900 ? 7 : 18;
+  return {
+    width,
+    left: Math.max(edge, box.left - pad),
+    right: Math.min(width - edge, box.right + pad),
+    thickness: width < 900 ? 7 : 9,
+    clearance: width < 900 ? 28 : 40,
+  };
+}
 
 function pageRect(el: Element): Rect {
   const rect = el.getBoundingClientRect();
@@ -227,7 +268,7 @@ function panelRail(panel: Rect, fromX: number, width: number, gutter: number): n
 
 function firstContentTop(section: HTMLElement): number {
   const content = section.querySelector<HTMLElement>(
-    "h1, h2, h3, p, .work-panel, .scratch-stack .scratch-layer, .hero-portrait, .hero-collage",
+    "h1, h2, h3, p, .work-panel, .scratch-stack .scratch-layer, .hero-portrait, .hero-collage, .info-card, .fact-card, .service-card, .contact-card",
   );
   return content ? pageRect(content).top : pageRect(section).top + 48;
 }
@@ -235,12 +276,82 @@ function firstContentTop(section: HTMLElement): number {
 function lastContentBottom(section: HTMLElement): number {
   const nodes = [
     ...section.querySelectorAll<HTMLElement>(
-      "h1, h2, h3, p, li, dt, dd, .work-panel, .scratch-stack .scratch-layer, .hero-portrait, .hero-collage",
+      "h1, h2, h3, p, li, dt, dd, .work-panel, .scratch-stack .scratch-layer, .hero-portrait, .hero-collage, .info-card, .fact-card, .service-card, .contact-card",
     ),
   ].filter((el) => el.getClientRects().length > 0);
 
   if (nodes.length === 0) return pageRect(section).bottom - 48;
   return Math.max(...nodes.map((el) => pageRect(el).bottom));
+}
+
+function unionRects(rects: Rect[]): Rect | null {
+  if (rects.length === 0) return null;
+  return {
+    left: Math.min(...rects.map((rect) => rect.left)),
+    right: Math.max(...rects.map((rect) => rect.right)),
+    top: Math.min(...rects.map((rect) => rect.top)),
+    bottom: Math.max(...rects.map((rect) => rect.bottom)),
+  };
+}
+
+function sectionContentRect(section: HTMLElement): Rect {
+  if (section.classList.contains("contact-band")) return pageRect(section);
+
+  const cards = [...section.querySelectorAll<HTMLElement>(CARD_SELECTOR)]
+    .filter((el) => el.getClientRects().length > 0)
+    .map((el) => pageRect(el));
+
+  const texts = [...section.querySelectorAll<HTMLElement>("h1, h2, h3, p, li, dt, dd, a")]
+    .filter(
+      (el) =>
+        el.getClientRects().length > 0 &&
+        !el.closest(CARD_SELECTOR) &&
+        !el.closest(".contact-band"),
+    )
+    .flatMap((el) => textRects(el, 0));
+
+  return unionRects([...cards, ...texts]) ?? pageRect(section);
+}
+
+function innerSectionRails(section: HTMLElement): { left: number; right: number } {
+  const width = document.documentElement.clientWidth;
+  const box = sectionContentRect(section);
+  const pad = width < 900 ? 10 : 22;
+  const edge = width < 900 ? 8 : 16;
+  let left = Math.max(edge, box.left - pad);
+  let right = Math.min(width - edge, box.right + pad);
+
+  if (left > box.left - 8) left = Math.max(edge, box.left - 8);
+  if (right < box.right + 8) right = Math.min(width - edge, box.right + 8);
+  if (right - left < 72) {
+    const mid = (left + right) / 2;
+    left = Math.max(edge, mid - 36);
+    right = Math.min(width - edge, mid + 36);
+  }
+
+  return { left, right };
+}
+
+function innerSectionTop(section: HTMLElement): number {
+  if (section.matches(INNER_BOX_SELECTOR)) return pageRect(section).top;
+  return sectionContentRect(section).top;
+}
+
+function innerSectionBottom(section: HTMLElement): number {
+  if (section.matches(INNER_BOX_SELECTOR)) return pageRect(section).bottom;
+  return sectionContentRect(section).bottom;
+}
+
+function appendFooterEnd(points: Point[]): void {
+  const footer = document.querySelector<HTMLElement>(".site-footer");
+  const last = points[points.length - 1];
+  if (!footer || !last) return;
+
+  const box = pageRect(footer);
+  const endY = Math.max(box.top + 18, box.bottom - 14);
+  if (last.y < endY - 1) {
+    pushOrtho(points, { x: last.x, y: endY });
+  }
 }
 
 function crossYFor(
@@ -255,10 +366,20 @@ function crossYFor(
     ...(previous ? sectionObstacles(previous, thickness) : []),
     ...sectionObstacles(section, thickness),
   ];
+  const clearance = routeBounds().clearance;
+  if (isInnerStringPage() && previous) {
+    const prevBottom = innerSectionBottom(previous);
+    const nextTop = innerSectionTop(section);
+    const mid = (prevBottom + nextTop) / 2;
+    if (nextTop - prevBottom >= clearance * 2) {
+      return Math.min(nextTop - clearance, Math.max(prevBottom + clearance, mid));
+    }
+    return mid;
+  }
   const start = previous
-    ? Math.max(pageRect(previous).top + 18, lastContentBottom(previous) + 18)
-    : box.top + 18;
-  const limit = Math.min(box.bottom - 24, firstContentTop(section) - 18);
+    ? Math.max(pageRect(previous).top + clearance, lastContentBottom(previous) + clearance)
+    : box.top + clearance;
+  const limit = Math.min(box.bottom - clearance, firstContentTop(section) - clearance);
   const gaps = clearGaps(start, Math.max(start + 18, limit), left, right, obstacles, thickness * 0.5);
   if (gaps.length > 0) {
     const gap = gaps[0];
@@ -300,24 +421,26 @@ function appendWorkRest(
 }
 
 function buildRestRoute(): Point[] {
-  const width = document.documentElement.clientWidth;
-  const gutter = width < 900 ? 15 : 28;
-  const thickness = width < 900 ? 8 : 11;
-  const left = gutter;
-  const right = width - gutter;
-  const sections = [...document.querySelectorAll<HTMLElement>(SECTION_SELECTOR)];
-  const points: Point[] = [{ x: left, y: 0 }];
+  const { width, left, right, thickness } = routeBounds();
+  const gutter = left;
+  const sections = [...document.querySelectorAll<HTMLElement>(sectionSelector())];
+  const inner = isInnerStringPage();
+  const firstRails = inner && sections[0] ? innerSectionRails(sections[0]) : { left, right };
+  const points: Point[] = [{ x: firstRails.left, y: 0 }];
   let side: "left" | "right" = "left";
 
   sections.forEach((section, index) => {
     const box = pageRect(section);
+    const rails = inner ? innerSectionRails(section) : { left, right };
+    const previousRails =
+      inner && index > 0 ? innerSectionRails(sections[index - 1]) : { left, right };
 
     if (index > 0) {
       const y = crossYFor(section, sections[index - 1], left, right, thickness);
       const previous = points[points.length - 1];
       const leavingWork = sections[index - 1]?.id === "work";
       const enteringWork = section.id === "work";
-      const startX = leavingWork && previous ? previous.x : side === "left" ? left : right;
+      const startX = leavingWork && previous ? previous.x : side === "left" ? previousRails.left : previousRails.right;
       if (previous && previous.y < y - 2) {
         pushOrtho(points, { x: startX, y });
       } else if (previous && !nearly(previous.x, startX)) {
@@ -330,7 +453,7 @@ function buildRestRoute(): Point[] {
         return;
       }
 
-      const endX = side === "left" ? right : left;
+      const endX = side === "left" ? rails.right : rails.left;
       pushOrtho(points, { x: endX, y });
       side = side === "left" ? "right" : "left";
     }
@@ -340,10 +463,12 @@ function buildRestRoute(): Point[] {
       return;
     }
 
-    const sideX = side === "left" ? left : right;
-    pushOrtho(points, { x: sideX, y: box.bottom - 8 });
+    const sideX = side === "left" ? rails.left : rails.right;
+    const endY = inner ? innerSectionBottom(section) - 2 : box.bottom - 8;
+    pushOrtho(points, { x: sideX, y: endY });
   });
 
+  appendFooterEnd(points);
   return simplifyOrtho(points);
 }
 
@@ -481,16 +606,21 @@ function emitTip(tip: LineTip) {
   tipListeners.forEach((listener) => listener(tip));
 }
 
+function stringEls() {
+  const svg = document.querySelector<SVGSVGElement>(".site-string");
+  const core = svg?.querySelector<SVGPathElement>(".site-string-core");
+  const glow = svg?.querySelector<SVGPathElement>(".site-string-glow");
+  if (!svg || !core || !glow) return null;
+  return { svg, core, glow };
+}
+
 export function initString() {
   if (started) {
     refreshString();
     return;
   }
 
-  const svg = document.querySelector<SVGSVGElement>(".site-string");
-  const core = svg?.querySelector<SVGPathElement>(".site-string-core");
-  const glow = svg?.querySelector<SVGPathElement>(".site-string-glow");
-  if (!svg || !core || !glow) return;
+  if (!stringEls()) return;
 
   started = true;
 
@@ -508,17 +638,21 @@ export function initString() {
   const drawState = { value: 0 };
 
   const applyDraw = (length: number) => {
+    const els = stringEls();
+    if (!els) return;
     const offset = String(length * (1 - drawState.value));
-    core.style.strokeDashoffset = offset;
-    glow.style.strokeDashoffset = offset;
+    els.core.style.strokeDashoffset = offset;
+    els.glow.style.strokeDashoffset = offset;
   };
 
   const setPath = (d: string) => {
-    core.setAttribute("d", d);
-    glow.setAttribute("d", d);
-    const length = core.getTotalLength();
-    core.style.strokeDasharray = String(length);
-    glow.style.strokeDasharray = String(length);
+    const els = stringEls();
+    if (!els) return 0;
+    els.core.setAttribute("d", d);
+    els.glow.setAttribute("d", d);
+    const length = els.core.getTotalLength();
+    els.core.style.strokeDasharray = String(length);
+    els.glow.style.strokeDasharray = String(length);
     applyDraw(length);
     return length;
   };
@@ -624,7 +758,8 @@ export function initString() {
     const remaining = Math.max(0, maxScroll - window.scrollY);
     const runway = window.innerHeight * 0.45;
     if (remaining >= runway) return lead;
-    const pageBottom = window.scrollY + window.innerHeight + 48;
+    const pageBottom =
+      Math.max(document.body.scrollHeight, document.documentElement.scrollHeight) + 48;
     const t = 1 - remaining / runway;
     return lead + (pageBottom - lead) * t;
   };
@@ -632,7 +767,7 @@ export function initString() {
   const publishDraw = (drawn: number) => {
     restLength = samples[samples.length - 1]?.len ?? restLength;
     drawState.value = restLength > 0 ? Math.min(1, Math.max(0, drawn / restLength)) : 1;
-    applyDraw(core.getTotalLength());
+    applyDraw(stringEls()?.core.getTotalLength() ?? 0);
     const tip = tipAtLength(samples, drawn);
     emitTip({ x: tip.x, y: tip.y, drawn, length: restLength });
   };
@@ -646,23 +781,26 @@ export function initString() {
   };
 
   const layout = () => {
+    const els = stringEls();
+    if (!els) return;
+
     const width = document.documentElement.clientWidth;
     const height = Math.max(
       document.body.scrollHeight,
       document.documentElement.scrollHeight,
     );
 
-    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-    svg.setAttribute("width", String(width));
-    svg.setAttribute("height", String(height));
+    els.svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    els.svg.setAttribute("width", String(width));
+    els.svg.setAttribute("height", String(height));
 
     const radius = width < 900 ? 14 : 20;
     restPath = roundedOrtho(buildRestRoute(), radius);
-    core.setAttribute("d", restPath);
+    els.core.setAttribute("d", restPath);
     const spacing = width < 900 ? 10 : 12;
-    restLength = core.getTotalLength();
+    restLength = els.core.getTotalLength();
     const count = Math.max(8, Math.round(restLength / spacing));
-    samples = samplePathMeasured(core, count);
+    samples = samplePathMeasured(els.core, count);
     nodes = nodesFrom(samples);
     paint();
 
@@ -672,7 +810,7 @@ export function initString() {
     }
 
     if (performance.now() < introUntil) {
-      applyDraw(core.getTotalLength());
+      applyDraw(els.core.getTotalLength());
       return;
     }
 

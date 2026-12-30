@@ -7,7 +7,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "seo-check": "python3 scripts/seo-check.py",
+    "og": "python3 scripts/generate-og.py"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

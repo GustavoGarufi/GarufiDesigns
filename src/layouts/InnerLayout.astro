@@ -1,0 +1,151 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import ServiceBack from "../components/ServiceBack.astro";
+import "../styles/chrome.css";
+import "../styles/inner.css";
+
+const slideEase = "cubic-bezier(0.76, 0, 0.24, 1)";
+const serviceSlide = {
+  forwards: {
+    old: [
+      { name: "astroFadeOut", duration: "0.22s", easing: slideEase, fillMode: "both" },
+      { name: "astroSlideToLeft", duration: "0.46s", easing: slideEase, fillMode: "both" },
+    ],
+    new: [
+      { name: "astroFadeIn", duration: "0.4s", delay: "0.06s", easing: slideEase, fillMode: "both" },
+      { name: "astroSlideFromRight", duration: "0.46s", easing: slideEase, fillMode: "both" },
+    ],
+  },
+  backwards: {
+    old: [
+      { name: "astroFadeOut", duration: "0.22s", easing: slideEase, fillMode: "both" },
+      { name: "astroSlideToRight", duration: "0.46s", easing: slideEase, fillMode: "both" },
+    ],
+    new: [
+      { name: "astroFadeIn", duration: "0.4s", delay: "0.06s", easing: slideEase, fillMode: "both" },
+      { name: "astroSlideFromLeft", duration: "0.46s", easing: slideEase, fillMode: "both" },
+    ],
+  },
+};
+
+interface Crumb {
+  name: string;
+  path: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  ogImage?: string;
+  ogType?: string;
+  schemaNodes?: Record<string, unknown>[];
+  breadcrumbs?: Crumb[];
+  current?: string;
+  pageType?: string;
+  robots?: string;
+  clientRouter?: boolean;
+  slideTransition?: boolean;
+  backHref?: string;
+  siteString?: boolean;
+}
+
+const {
+  title,
+  description,
+  path,
+  ogImage,
+  ogType,
+  schemaNodes = [],
+  breadcrumbs = [],
+  current = path,
+  pageType,
+  robots,
+  clientRouter = false,
+  slideTransition = false,
+  backHref,
+  siteString = false,
+} = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  ogImage={ogImage}
+  ogType={ogType}
+  schemaNodes={schemaNodes}
+  breadcrumbs={breadcrumbs}
+  pageType={pageType}
+  robots={robots}
+  clientRouter={clientRouter}
+  slideTransition={slideTransition}
+>
+  {
+    siteString ? (
+      <svg class="site-string" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="string-colour" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c9a27a"></stop>
+            <stop offset="0.45" stop-color="#e7eef1"></stop>
+            <stop offset="1" stop-color="#5f97aa"></stop>
+          </linearGradient>
+        </defs>
+        <path class="site-string-glow"></path>
+        <path class="site-string-core"></path>
+      </svg>
+    ) : (
+      <div class="inner-line" aria-hidden="true">
+        <span class="inner-line-fill"></span>
+      </div>
+    )
+  }
+  <SiteHeader current={current} />
+  <main
+    id="main"
+    class="inner-main"
+    transition:animate={slideTransition ? serviceSlide : undefined}
+  >
+    {
+      breadcrumbs.length > 0 && (
+        <Breadcrumbs
+          items={breadcrumbs.map((item) => ({ name: item.name, href: item.path }))}
+        />
+      )
+    }
+    {backHref && <ServiceBack />}
+    <slot />
+  </main>
+  <SiteFooter />
+  <script>
+    import "../scripts/inner-motion.ts";
+  </script>
+  {
+    slideTransition && (
+      <script>
+        const root = window as Window & { __serviceSlideBound?: boolean };
+        if (!root.__serviceSlideBound) {
+          root.__serviceSlideBound = true;
+          document.addEventListener("astro:before-preparation", (event) => {
+            const prep = event as Event & {
+              from: URL;
+              to: URL;
+              direction: string;
+            };
+            const fromDetail =
+              prep.from.pathname.startsWith("/services/") &&
+              prep.from.pathname !== "/services/";
+            const toServices =
+              prep.to.pathname === "/services/" || prep.to.pathname === "/services";
+            if (fromDetail && toServices) {
+              prep.direction = "back";
+            }
+          });
+        }
+      </script>
+    )
+  }
+</BaseLayout>

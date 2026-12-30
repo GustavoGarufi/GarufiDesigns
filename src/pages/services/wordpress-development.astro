@@ -1,0 +1,113 @@
+---
+import InnerLayout from "../../layouts/InnerLayout.astro";
+import FaqList from "../../components/FaqList.astro";
+import ContactBand from "../../components/ContactBand.astro";
+import { pageByPath, site } from "../../data/site";
+
+const page = pageByPath("/services/wordpress-development/");
+const faqs = [
+  {
+    question: "Do you offer custom WordPress development?",
+    answer:
+      "Yes. I build bespoke WordPress themes and plugins. I also handle migrations and maintain sites that need more than a theme update.",
+  },
+  {
+    question: "Can WordPress sit beside a Laravel or API-driven system?",
+    answer:
+      "Yes. Later commercial work connected independently managed WordPress sites with centralized data services and REST APIs.",
+  },
+  {
+    question: "What kinds of WordPress engagements do you take?",
+    answer:
+      "A defined build or migration, ongoing maintenance, a technical audit, or support for an in-house team. I am the developer who does the work.",
+  },
+  {
+    question: "How should I brief a WordPress project?",
+    answer:
+      "Say whether you need a new theme, a plugin, a migration or maintenance of an existing site. Include any publishing or business workflow the site has to support.",
+  },
+];
+---
+
+<InnerLayout
+  title={page.title}
+  description={page.description}
+  path={page.path}
+  ogImage={page.ogImage}
+  current="/services/"
+  clientRouter
+  slideTransition
+  backHref="/services/"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services/" },
+    { name: "WordPress", path: page.path },
+  ]}
+  schemaNodes={[
+    {
+      "@type": "Service",
+      "@id": "https://www.garufidesigns.com/services/wordpress-development/#service",
+      name: "WordPress development",
+      serviceType: "Custom WordPress theme, plugin and migration development",
+      description: page.description,
+      url: "https://www.garufidesigns.com/services/wordpress-development/",
+      provider: { "@id": site.ids.organization },
+      areaServed: [...site.areaServed],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    },
+  ]}
+>
+  <p class="inner-kicker">Service</p>
+  <h1>Custom WordPress development</h1>
+  <p class="inner-lead">
+    I develop custom WordPress themes, plugins and migrations for sites that
+    need a specific publishing or business workflow. I also maintain sites
+    that need more than a theme update.
+  </p>
+
+  <div class="fact-grid">
+    <div class="fact-card">
+      <strong>Technologies</strong>
+      PHP · WordPress · JavaScript · HTML · CSS · Sass · Git
+    </div>
+    <div class="fact-card">
+      <strong>Project types</strong>
+      Custom themes, plugins, migrations and ongoing maintenance.
+    </div>
+    <div class="fact-card">
+      <strong>Background</strong>
+      WordPress work at Highlight Media Group. Later WordPress and API-connected publishing work at Finwiz.
+    </div>
+    <div class="fact-card">
+      <strong>Availability</strong>
+      {site.geographyShort}
+    </div>
+  </div>
+
+  <section class="inner-section">
+    <h2>WordPress built around your business</h2>
+    <ul>
+      <li>Bespoke themes and plugins for a specific publishing or business workflow.</li>
+      <li>Migrations from older sites. That includes proprietary ASP.NET properties rebuilt as custom WordPress implementations.</li>
+      <li>Frontend improvements on established websites.</li>
+      <li>Maintenance and technical review of an existing WordPress codebase.</li>
+    </ul>
+  </section>
+
+  <FaqList items={faqs} />
+
+  <ContactBand
+    title="Discuss a WordPress project"
+    copy="Tell me whether you need a new theme, a plugin, a migration or ongoing care for a live site."
+    primaryLabel="Discuss a WordPress project"
+    secondaryHref="/about/"
+    secondaryLabel="Read the professional profile"
+  />
+</InnerLayout>

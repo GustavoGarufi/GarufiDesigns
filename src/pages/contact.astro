@@ -1,0 +1,129 @@
+---
+import InnerLayout from "../layouts/InnerLayout.astro";
+import LineIcon from "../components/LineIcon.astro";
+import { pageByPath, site } from "../data/site";
+
+const page = pageByPath("/contact/");
+---
+
+<InnerLayout
+  title={page.title}
+  description={page.description}
+  path={page.path}
+  ogImage={page.ogImage}
+  current="/contact/"
+  siteString
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Contact", path: "/contact/" },
+  ]}
+  schemaNodes={[
+    {
+      "@type": "ContactPage",
+      "@id": "https://www.garufidesigns.com/contact/#contact",
+      url: "https://www.garufidesigns.com/contact/",
+      name: page.title,
+      about: { "@id": site.ids.organization },
+    },
+  ]}
+>
+  <section class="inner-string-section">
+  <p class="inner-kicker">Contact</p>
+  <h1>Contact Gustavo Garufi</h1>
+  <p class="inner-lead">
+    Write if you need a freelance software developer or a remote contractor.
+    I also take technical consultancy, and I am glad to talk about a senior
+    engineering role.
+  </p>
+
+  <div class="fact-grid">
+    <a class="fact-card contact-card" href={`mailto:${site.email}`}>
+      <span class="contact-card-icon">
+        <LineIcon name="email" />
+      </span>
+      <span class="contact-card-copy">
+        <strong>Email</strong>
+        <span>{site.email}</span>
+      </span>
+    </a>
+    <a class="fact-card contact-card" href={site.profiles.linkedin}>
+      <span class="contact-card-icon">
+        <img src="/brand/linkedin.png" alt="" width="21" height="21" />
+      </span>
+      <span class="contact-card-copy">
+        <strong>LinkedIn</strong>
+        <span>linkedin.com/in/gustavo-garufi</span>
+      </span>
+    </a>
+    <a class="fact-card contact-card" href={site.profiles.github}>
+      <span class="contact-card-icon">
+        <img src="/brand/github.svg" alt="" width="21" height="21" />
+      </span>
+      <span class="contact-card-copy">
+        <strong>GitHub</strong>
+        <span>github.com/GustavoGarufi</span>
+      </span>
+    </a>
+    <a class="fact-card contact-card" href={site.profiles.telegram}>
+      <span class="contact-card-icon">
+        <img src="/brand/telegram.svg" alt="" width="21" height="21" />
+      </span>
+      <span class="contact-card-copy">
+        <strong>Telegram</strong>
+        <span>t.me/Garufi_Designs</span>
+      </span>
+    </a>
+    <a class="fact-card contact-card" href={site.profiles.whatsapp}>
+      <span class="contact-card-icon">
+        <img src="/brand/whatsapp.svg" alt="" width="21" height="21" />
+      </span>
+      <span class="contact-card-copy">
+        <strong>WhatsApp</strong>
+        <span>WhatsApp message</span>
+      </span>
+    </a>
+    <a class="fact-card contact-card" href={site.profiles.cv} download="Gustavo-Garufi-CV.pdf">
+      <span class="contact-card-icon">
+        <LineIcon name="download" />
+      </span>
+      <span class="contact-card-copy">
+        <strong>CV</strong>
+        <span>Download Gustavo Garufi’s CV</span>
+      </span>
+    </a>
+  </div>
+  </section>
+
+  <section class="inner-section inner-string-section">
+    <h2>Where I work from</h2>
+    <p>I'm based in Malta and Italy. Remote work is available worldwide.</p>
+    <p>On-site engagements across the European Union are possible by arrangement.</p>
+    <p>
+      VAT, invoicing and on-site travel can be discussed once we know the
+      shape of the engagement.
+    </p>
+  </section>
+
+  <section class="inner-section inner-string-section">
+    <h2>What helps in a first message</h2>
+    <ul>
+      <li>Whether you need freelance work, a contract, consultancy or a hiring conversation.</li>
+      <li>The product or workflow that needs attention. Include the current stack if you know it.</li>
+      <li>Any deadline, and the best way to reach you.</li>
+    </ul>
+    <p>
+      Please keep credentials and private repositories until we have a working
+      agreement in place.
+    </p>
+  </section>
+
+  <section class="contact-band inner-string-section" aria-labelledby="contact-band-title">
+    <p class="inner-kicker">Next step</p>
+    <h2 id="contact-band-title">Send a short brief</h2>
+    <p>Email is the simplest start. I will reply with next questions or a proposed way of working.</p>
+    <div class="cta-row">
+      <a class="cta-primary" href={`mailto:${site.email}`}>Email Garufi Designs</a>
+      <a href="/services/">Review services first</a>
+    </div>
+  </section>
+</InnerLayout>

@@ -90,6 +90,9 @@ export function initTrailer() {
   let player: YouTubePlayer | null = null;
   let frame = 0;
   let seeking = false;
+  let expanding = false;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const shouldGrow = root.hasAttribute("data-trailer-grow");
 
   const setPlaying = (playing: boolean) => {
     root.classList.toggle("is-playing", playing);
@@ -129,6 +132,12 @@ export function initTrailer() {
   const ensurePlayer = async () => {
     if (player) return player;
     const api = await loadYouTubeApi();
+    const lockFrame = () => {
+      const iframe = mount.querySelector("iframe");
+      if (!iframe) return;
+      iframe.removeAttribute("allowfullscreen");
+      iframe.setAttribute("allowfullscreen", "false");
+    };
     player = await new Promise<YouTubePlayer>((resolve) => {
       const instance = new api.Player(mount, {
         videoId: VIDEO_ID,
@@ -145,7 +154,10 @@ export function initTrailer() {
           origin: window.location.origin,
         },
         events: {
-          onReady: () => resolve(instance),
+          onReady: () => {
+            lockFrame();
+            resolve(instance);
+          },
           onStateChange: (event) => {
             const playing = event.data === api.PlayerState.PLAYING;
             setPlaying(playing);
@@ -181,12 +193,48 @@ export function initTrailer() {
       active.playVideo();
     } catch {
       poster.hidden = true;
-      mount.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1" title="Scratch trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+      mount.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&playsinline=1" title="Scratch trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe>`;
     }
   };
 
+  const expandThenPlay = () => {
+    if (!shouldGrow || root.classList.contains("is-expanded")) {
+      void play();
+      return;
+    }
+    if (expanding) return;
+    expanding = true;
+    poster.hidden = true;
+
+    const finish = () => {
+      expanding = false;
+      root.classList.add("is-expanded");
+      void play();
+    };
+
+    if (reduceMotion.matches) {
+      finish();
+      return;
+    }
+
+    const onEnd = (event: TransitionEvent) => {
+      if (event.target !== root || event.propertyName !== "width") return;
+      root.removeEventListener("transitionend", onEnd);
+      finish();
+    };
+    root.addEventListener("transitionend", onEnd);
+    window.setTimeout(() => {
+      if (!expanding) return;
+      root.removeEventListener("transitionend", onEnd);
+      finish();
+    }, 900);
+    requestAnimationFrame(() => {
+      root.classList.add("is-expanded");
+    });
+  };
+
   poster.addEventListener("click", () => {
-    void play();
+    expandThenPlay();
   });
 
   resume.addEventListener("click", () => {
@@ -215,9 +263,80 @@ export function initTrailer() {
     sync();
   });
 
-  full.addEventListener("click", () => {
+  const toggleFullscreen = () => {
     if (document.fullscreenElement) void document.exitFullscreen();
     else void root.requestFullscreen();
+  };
+
+  full.addEventListener("click", () => {
+    toggleFullscreen();
+  });
+
+  document.addEventListener("fullscreenchange", () => {
+    if (document.fullscreenElement === root) root.focus();
+  });
+
+  const galleryOpen = () => document.documentElement.classList.contains("scratch-gallery-open");
+
+  const playerKeysActive = () => {
+    if (galleryOpen()) return false;
+    if (document.fullscreenElement === root) return true;
+    if (root.matches(":hover")) return true;
+    return root.contains(document.activeElement);
+  };
+
+  const skipBy = (delta: number) => {
+    if (!player) return;
+    const duration = player.getDuration() || 0;
+    const next = Math.min(duration, Math.max(0, (player.getCurrentTime() || 0) + delta));
+    player.seekTo(next, true);
+    sync();
+  };
+
+  document.addEventListener("keydown", (event) => {
+    if (!playerKeysActive()) return;
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+    const target = event.target instanceof Element ? event.target : null;
+    const onSeek = Boolean(target?.closest("[data-trailer-seek]"));
+
+    if (event.key === " " || event.code === "Space") {
+      if (onSeek) return;
+      event.preventDefault();
+      if (!root.classList.contains("has-started")) {
+        expandThenPlay();
+        return;
+      }
+      if (!player) {
+        void play();
+        return;
+      }
+      if (player.getPlayerState() === window.YT?.PlayerState.PLAYING) player.pauseVideo();
+      else player.playVideo();
+      return;
+    }
+
+    if (event.key === "f" || event.key === "F") {
+      event.preventDefault();
+      toggleFullscreen();
+      return;
+    }
+
+    if (event.key === "m" || event.key === "M") {
+      if (!player) return;
+      event.preventDefault();
+      if (player.isMuted()) player.unMute();
+      else player.mute();
+      sync();
+      return;
+    }
+
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      if (onSeek) return;
+      if (!player) return;
+      event.preventDefault();
+      skipBy(event.key === "ArrowLeft" ? -10 : 10);
+    }
   });
 
   seek.addEventListener("input", () => {

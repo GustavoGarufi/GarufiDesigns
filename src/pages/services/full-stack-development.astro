@@ -1,0 +1,166 @@
+---
+import InnerLayout from "../../layouts/InnerLayout.astro";
+import FaqList from "../../components/FaqList.astro";
+import ContactBand from "../../components/ContactBand.astro";
+import { pageByPath, site } from "../../data/site";
+
+const page = pageByPath("/services/full-stack-development/");
+const faqs = [
+  {
+    question: "Are you available as a freelance Laravel developer?",
+    answer:
+      "Yes. I take freelance and contract work in PHP, Laravel, JavaScript, REST APIs and MariaDB. That includes work inside an existing codebase.",
+  },
+  {
+    question: "What kinds of web applications do you build?",
+    answer:
+      "I build custom web applications, API-backed publishing tools and administrative interfaces. I also modernize older web systems.",
+  },
+  {
+    question: "Can you join an existing product team?",
+    answer:
+      "Yes. Engagements can be a defined project, an ongoing development contract, a technical review or a remote software engineering role.",
+  },
+  {
+    question: "Where can I review your commercial background?",
+    answer:
+      "The LinkedIn profile, CV, GitHub profile and homepage experience section cover the commercial background.",
+  },
+];
+---
+
+<InnerLayout
+  title={page.title}
+  description={page.description}
+  path={page.path}
+  ogImage={page.ogImage}
+  current="/services/"
+  clientRouter
+  slideTransition
+  backHref="/services/"
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services/" },
+    { name: "Full-stack development", path: page.path },
+  ]}
+  schemaNodes={[
+    {
+      "@type": "Service",
+      "@id": "https://www.garufidesigns.com/services/full-stack-development/#service",
+      name: "Full-stack development",
+      serviceType: "Laravel, PHP and JavaScript web application development",
+      description: page.description,
+      url: "https://www.garufidesigns.com/services/full-stack-development/",
+      provider: { "@id": site.ids.organization },
+      areaServed: [...site.areaServed],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    },
+  ]}
+>
+  <p class="inner-kicker">Service</p>
+  <h1>Freelance Laravel and full-stack development</h1>
+  <p class="inner-lead">
+    I provide freelance PHP and Laravel development for new and existing web
+    applications. The work covers backend services, REST APIs, and connecting
+    existing systems rather than replacing them outright.
+  </p>
+
+  <div class="fact-grid">
+    <div class="fact-card">
+      <strong>Technologies</strong>
+      PHP · Laravel · JavaScript · REST APIs · MariaDB · Filament · HTML · CSS · Tailwind CSS
+    </div>
+    <div class="fact-card">
+      <strong>Project types</strong>
+      Custom web applications, API integrations and legacy modernization.
+    </div>
+    <div class="fact-card">
+      <strong>Engagement</strong>
+      Freelance project, ongoing contract, audit or remote employment.
+    </div>
+    <div class="fact-card">
+      <strong>Availability</strong>
+      {site.geographyShort}
+    </div>
+  </div>
+
+  <section class="inner-section">
+    <h2>Full-stack software development for live products</h2>
+    <p>
+      At Finwiz, I started by modernizing legacy ASP.NET websites and building
+      bespoke WordPress themes and plugins. The work then moved into API-driven
+      applications and Laravel systems. Later projects added data-service
+      integrations and containerized deployments.
+    </p>
+    <p>
+      Earlier commercial work at Highlight Media Group covered WordPress
+      migrations and frontend improvements.
+    </p>
+  </section>
+
+  <section class="inner-section">
+    <h2>How a project usually starts</h2>
+    <ul>
+      <li>A short description of the product, the current stack and the outcome you need.</li>
+      <li>Repository or staging access after an agreement, if the work sits in an existing system.</li>
+      <li>A written scope for a fixed piece of work, or a retainer for ongoing development.</li>
+    </ul>
+  </section>
+
+  <section class="inner-section">
+    <h2>See the full-stack work in public</h2>
+    <p>
+      XR Radar is a self-hosted discovery and analytics platform with publicly available source code. I
+      designed, built, and run the collector, Laravel application, public UI,
+      collection pipeline, tests, and local Docker Compose stack. The catalog
+      shows stored facts such as stars, forks, languages, licenses, issues,
+      contributors, and coverage gaps.
+    </p>
+    <div class="media-row">
+      <figure>
+        <img
+          src="/xr-radar/project.jpg"
+          alt="XR Radar project page for mrdoob/three.js with stored metrics, signals, and a growth chart"
+          width="1440"
+          height="1200"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Project page in XR Radar</figcaption>
+      </figure>
+      <figure>
+        <img
+          src="/xr-radar/account.jpg"
+          alt="XR Radar account page for mrdoob with identity, owned repositories, and commit contributions"
+          width="1440"
+          height="1200"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Account page in XR Radar</figcaption>
+      </figure>
+    </div>
+    <p>
+      The full write-up and more screenshots are on the{" "}
+      <a href="/work/xr-radar/">XR Radar case study</a>. The source is on{" "}
+      <a href="https://github.com/GustavoGarufi/xr-radar">GitHub</a>.
+    </p>
+  </section>
+
+  <FaqList items={faqs} />
+
+  <ContactBand
+    title="Discuss a web application"
+    copy="Share the product, the stack and whether you need a new build, a modernization or ongoing Laravel support."
+    primaryLabel="Discuss a web application"
+    secondaryHref="/work/xr-radar/"
+    secondaryLabel="Read the XR Radar case study"
+  />
+</InnerLayout>
