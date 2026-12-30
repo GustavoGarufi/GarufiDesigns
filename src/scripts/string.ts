@@ -82,33 +82,19 @@ function overlaps(a: Rect, b: Rect): boolean {
 }
 
 function textRects(el: HTMLElement, pad: number): Rect[] {
-  const rects: Rect[] = [];
-  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-  let node = walker.nextNode();
-
-  while (node) {
-    if (node.textContent?.trim()) {
-      const range = document.createRange();
-      range.selectNodeContents(node);
-      for (const rect of range.getClientRects()) {
-        if (rect.width < 1 || rect.height < 1) continue;
-        rects.push(
-          inflate(
-            {
-              left: rect.left + window.scrollX,
-              right: rect.right + window.scrollX,
-              top: rect.top + window.scrollY,
-              bottom: rect.bottom + window.scrollY,
-            },
-            pad,
-          ),
-        );
-      }
-    }
-    node = walker.nextNode();
-  }
-
-  return rects;
+  const rect = el.getBoundingClientRect();
+  if (rect.width < 1 || rect.height < 1) return [];
+  return [
+    inflate(
+      {
+        left: rect.left + window.scrollX,
+        right: rect.right + window.scrollX,
+        top: rect.top + window.scrollY,
+        bottom: rect.bottom + window.scrollY,
+      },
+      pad,
+    ),
+  ];
 }
 
 function sectionObstacles(section: HTMLElement, pad: number): Rect[] {
@@ -150,7 +136,7 @@ function clearGaps(
   const gaps: Gap[] = [];
   let open: number | null = null;
 
-  for (let y = startY; y <= endY; y += 3) {
+  for (let y = startY; y <= endY; y += 12) {
     const clear = !bandHits(y, left, right, obstacles, thickness);
     if (clear && open === null) open = y;
     if (!clear && open !== null) {
@@ -797,7 +783,7 @@ export function initString() {
     const radius = width < 900 ? 14 : 20;
     restPath = roundedOrtho(buildRestRoute(), radius);
     els.core.setAttribute("d", restPath);
-    const spacing = width < 900 ? 10 : 12;
+    const spacing = width < 900 ? 16 : 20;
     restLength = els.core.getTotalLength();
     const count = Math.max(8, Math.round(restLength / spacing));
     samples = samplePathMeasured(els.core, count);
@@ -854,10 +840,16 @@ export function initString() {
 
   relayoutString = relayout;
 
-  window.addEventListener("resize", relayout);
-  window.addEventListener("load", relayout);
+  let relayoutTimer = 0;
+  const scheduleRelayout = () => {
+    window.clearTimeout(relayoutTimer);
+    relayoutTimer = window.setTimeout(relayout, 120);
+  };
+
+  window.addEventListener("resize", scheduleRelayout);
+  window.addEventListener("load", scheduleRelayout);
   reduceMotion.addEventListener("change", relayout);
-  new ResizeObserver(relayout).observe(document.body);
+  new ResizeObserver(scheduleRelayout).observe(document.body);
 
   window.addEventListener(
     "scroll",

@@ -1,6 +1,7 @@
 ---
 import InnerLayout from "../../layouts/InnerLayout.astro";
 import ContactBand from "../../components/ContactBand.astro";
+import ResponsivePicture from "../../components/ResponsivePicture.astro";
 import { pageByPath, site } from "../../data/site";
 
 const page = pageByPath("/work/xr-radar/");
@@ -244,15 +245,14 @@ const shots = [
             data-src={shot.src}
             data-alt={shot.alt}
             data-caption={shot.caption}
-            aria-label={`Open XR Radar ${shot.caption}`}
+            aria-label={shot.caption}
           >
-            <img
+            <ResponsivePicture
               src={shot.src}
               alt={shot.alt}
               width={shot.width}
               height={shot.height}
-              loading="lazy"
-              decoding="async"
+              sizes="(max-width: 899px) 88vw, 28vw"
             />
             <span>{shot.caption}</span>
           </button>

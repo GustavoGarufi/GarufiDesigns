@@ -2,6 +2,7 @@
 import InnerLayout from "../../layouts/InnerLayout.astro";
 import FaqList from "../../components/FaqList.astro";
 import ContactBand from "../../components/ContactBand.astro";
+import ResponsivePicture from "../../components/ResponsivePicture.astro";
 import { pageByPath, site } from "../../data/site";
 
 const page = pageByPath("/services/business-automation/");
@@ -109,24 +110,22 @@ const faqs = [
     </p>
     <div class="media-row">
       <figure>
-        <img
+        <ResponsivePicture
           src="/xr-radar/overview.jpg"
           alt="XR Radar Overview with catalog metrics, a lookout list, and contribution leads"
-          width="1440"
-          height="1200"
-          loading="lazy"
-          decoding="async"
+          width={1440}
+          height={1200}
+          sizes="(max-width: 899px) 92vw, 32vw"
         />
         <figcaption>Catalog overview in XR Radar</figcaption>
       </figure>
       <figure>
-        <img
+        <ResponsivePicture
           src="/xr-radar/analytics.jpg"
           alt="XR Radar Analytics with language and license counts from the public catalog"
-          width="1440"
-          height="1200"
-          loading="lazy"
-          decoding="async"
+          width={1440}
+          height={1200}
+          sizes="(max-width: 899px) 92vw, 32vw"
         />
         <figcaption>Stored catalog facts in Analytics</figcaption>
       </figure>

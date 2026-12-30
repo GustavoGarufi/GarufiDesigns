@@ -1,4 +1,5 @@
 ---
+import "../styles/fonts.css";
 import "../styles/global.css";
 import { ClientRouter } from "astro:transitions";
 import { absoluteUrl, site } from "../data/site";
@@ -21,6 +22,11 @@ interface Props {
   robots?: string;
   clientRouter?: boolean;
   slideTransition?: boolean;
+  lcpImage?: {
+    href: string;
+    srcset: string;
+    sizes: string;
+  };
 }
 
 const {
@@ -35,6 +41,7 @@ const {
   robots,
   clientRouter = false,
   slideTransition = false,
+  lcpImage,
 } = Astro.props;
 
 const canonical = absoluteUrl(path);
@@ -107,12 +114,21 @@ const jsonLd = graph([
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
     <meta name="twitter:image:alt" content={title} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Anybody:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {
+      lcpImage && (
+        <link
+          rel="preload"
+          as="image"
+          type="image/webp"
+          href={lcpImage.href}
+          imagesrcset={lcpImage.srcset}
+          imagesizes={lcpImage.sizes}
+          fetchpriority="high"
+        />
+      )
+    }
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>
       document.documentElement.classList.add("js");

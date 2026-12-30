@@ -2,6 +2,7 @@
 import InnerLayout from "../../layouts/InnerLayout.astro";
 import FaqList from "../../components/FaqList.astro";
 import ContactBand from "../../components/ContactBand.astro";
+import ResponsivePicture from "../../components/ResponsivePicture.astro";
 import { pageByPath, site } from "../../data/site";
 
 const page = pageByPath("/services/vr-xr-development/");
@@ -111,24 +112,22 @@ const faqs = [
     </p>
     <div class="media-row">
       <figure>
-        <img
+        <ResponsivePicture
           src="/scratch/hand-tracking.jpg"
           alt="Tracked hand reaching toward the cue ball on a Scratch table"
-          width="1920"
-          height="1280"
-          loading="lazy"
-          decoding="async"
+          width={1920}
+          height={1280}
+          sizes="(max-width: 899px) 92vw, 32vw"
         />
         <figcaption>Hand tracking in Scratch</figcaption>
       </figure>
       <figure>
-        <img
+        <ResponsivePicture
           src="/scratch/jump-shot.jpg"
           alt="Scratch jump shot with a tracked hand, cue line, and raised cue ball"
-          width="1920"
-          height="1280"
-          loading="lazy"
-          decoding="async"
+          width={1920}
+          height={1280}
+          sizes="(max-width: 899px) 92vw, 32vw"
         />
         <figcaption>Physics-based jump shot</figcaption>
       </figure>

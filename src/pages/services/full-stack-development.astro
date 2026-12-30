@@ -2,6 +2,7 @@
 import InnerLayout from "../../layouts/InnerLayout.astro";
 import FaqList from "../../components/FaqList.astro";
 import ContactBand from "../../components/ContactBand.astro";
+import ResponsivePicture from "../../components/ResponsivePicture.astro";
 import { pageByPath, site } from "../../data/site";
 
 const page = pageByPath("/services/full-stack-development/");
@@ -125,24 +126,22 @@ const faqs = [
     </p>
     <div class="media-row">
       <figure>
-        <img
+        <ResponsivePicture
           src="/xr-radar/project.jpg"
           alt="XR Radar project page for mrdoob/three.js with stored metrics, signals, and a growth chart"
-          width="1440"
-          height="1200"
-          loading="lazy"
-          decoding="async"
+          width={1440}
+          height={1200}
+          sizes="(max-width: 899px) 92vw, 32vw"
         />
         <figcaption>Project page in XR Radar</figcaption>
       </figure>
       <figure>
-        <img
+        <ResponsivePicture
           src="/xr-radar/account.jpg"
           alt="XR Radar account page for mrdoob with identity, owned repositories, and commit contributions"
-          width="1440"
-          height="1200"
-          loading="lazy"
-          decoding="async"
+          width={1440}
+          height={1200}
+          sizes="(max-width: 899px) 92vw, 32vw"
         />
         <figcaption>Account page in XR Radar</figcaption>
       </figure>

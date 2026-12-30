@@ -811,6 +811,7 @@ html.inner-reveal .inner-main .faq-list > h2.is-drawn {
   margin: 1.4rem 0;
 }
 
+.media-row picture,
 .media-row img {
   width: 100%;
   height: auto;
@@ -934,6 +935,7 @@ html.faq-accordion .faq-answer > p {
     filter 0.4s ease;
 }
 
+.scratch-shot picture,
 .scratch-shot img {
   display: block;
   width: 100%;
@@ -1024,6 +1026,7 @@ html.faq-accordion .faq-answer > p {
   left: auto;
 }
 
+.scratch-cloud-ui .scratch-shot picture,
 .scratch-cloud-ui .scratch-shot img {
   aspect-ratio: 6 / 5;
   object-fit: cover;

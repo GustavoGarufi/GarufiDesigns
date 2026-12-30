@@ -2,7 +2,12 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import ResponsivePicture from "../components/ResponsivePicture.astro";
+import { responsiveImage } from "../data/responsive-images";
 import "../styles/chrome.css";
+
+const heroGraph = responsiveImage("/xr-radar/account-graph.jpg");
+const heroGraphSizes = "(max-width: 899px) 92vw, 36vw";
 ---
 
 <BaseLayout
@@ -10,6 +15,11 @@ import "../styles/chrome.css";
   description="Independent studio operated by Gustavo Garufi. Full-stack development, backend services and APIs, business automation, architecture and modernization, with Unity and XR as additional capabilities."
   path="/"
   ogImage="/og/home.jpg"
+  lcpImage={{
+    href: "/xr-radar/account-graph-800.webp",
+    srcset: heroGraph.webpSrcset,
+    sizes: heroGraphSizes,
+  }}
 >
   <svg class="site-string" aria-hidden="true" focusable="false">
     <defs>
@@ -50,40 +60,45 @@ import "../styles/chrome.css";
 
       <div class="hero-collage">
         <div class="hero-slot hero-slot-logo">
-          <figure
+          <button
             class="hero-layer hero-layer-logo"
+            type="button"
             data-card="logo"
-            tabindex="0"
-            role="button"
             aria-haspopup="dialog"
-            aria-label="Open XR Radar developer network"
+            aria-label="XR Radar · developer network"
           >
-            <img
+            <ResponsivePicture
               src="/xr-radar/account-graph.jpg"
               alt="XR Radar Developer network graph for the mrdoob account"
-              width="1440"
-              height="1200"
+              width={1440}
+              height={1200}
+              sizes={heroGraphSizes}
+              loading="eager"
+              fetchpriority="high"
+              decoding="sync"
             />
-            <figcaption>XR Radar · developer network</figcaption>
-          </figure>
+            <span class="hero-caption">XR Radar · developer network</span>
+          </button>
         </div>
         <div class="hero-slot hero-slot-jump">
-          <figure
+          <button
             class="hero-layer hero-layer-jump"
+            type="button"
             data-card="jump"
-            tabindex="0"
-            role="button"
             aria-haspopup="dialog"
-            aria-label="Open Scratch jump shot"
+            aria-label="Scratch · jump shot"
           >
-            <img
+            <ResponsivePicture
               src="/scratch/jump-shot.jpg"
               alt="Scratch jump shot with a tracked hand, cue line, and raised cue ball"
-              width="1920"
-              height="1280"
+              width={1920}
+              height={1280}
+              sizes="(max-width: 899px) 92vw, 32vw"
+              loading="eager"
+              fetchpriority="low"
             />
-            <figcaption>Scratch · jump shot</figcaption>
-          </figure>
+            <span class="hero-caption">Scratch · jump shot</span>
+          </button>
         </div>
         <div class="hero-slot hero-slot-interface">
           <div
@@ -92,7 +107,6 @@ import "../styles/chrome.css";
             tabindex="0"
             role="button"
             aria-haspopup="dialog"
-            aria-label="Open engineering stack"
           >
             <p class="hero-interface-title">ENGINEERING STACK</p>
             <div class="hero-interface-group">
@@ -110,21 +124,23 @@ import "../styles/chrome.css";
           </div>
         </div>
         <div class="hero-slot hero-slot-portrait">
-          <figure
+          <button
             class="hero-layer hero-portrait"
+            type="button"
             data-card="portrait"
-            tabindex="0"
-            role="button"
             aria-haspopup="dialog"
-            aria-label="Open portrait of Gustavo Garufi"
+            aria-label="Gustavo Garufi, founder of Garufi Designs"
           >
-            <img
+            <ResponsivePicture
               src="/portrait/gustavo.jpg"
               alt="Gustavo Garufi, founder of Garufi Designs"
-              width="580"
-              height="740"
+              width={580}
+              height={740}
+              sizes="(max-width: 899px) 42vw, 14rem"
+              loading="eager"
+              fetchpriority="low"
             />
-          </figure>
+          </button>
         </div>
       </div>
 
@@ -165,10 +181,10 @@ import "../styles/chrome.css";
           <div class="trailer-frame">
             <div class="trailer-stage">
               <div data-trailer-mount></div>
-              <button class="trailer-poster" type="button" data-trailer-poster aria-label="Play Scratch trailer">
+              <button class="trailer-poster" type="button" data-trailer-poster aria-label="Play trailer">
                 <img
                   src="https://i.ytimg.com/vi/D-BMnLVRW3c/hqdefault.jpg"
-                  alt="Scratch trailer poster showing mixed reality pool gameplay"
+                  alt=""
                   width="480"
                   height="360"
                   loading="lazy"
@@ -371,78 +387,70 @@ import "../styles/chrome.css";
         <p><a href="/work/scratch/">Open the Scratch case study, screenshots and trailer</a>.</p>
       </div>
       <div class="scratch-stack">
-        <figure
+        <button
           class="scratch-layer scratch-layer-1"
+          type="button"
           data-card="hands"
-          tabindex="0"
-          role="button"
           aria-haspopup="dialog"
-          aria-label="Open Scratch hand tracking"
+          aria-label="Hand tracking"
         >
-          <img
+          <ResponsivePicture
             src="/scratch/hand-tracking.jpg"
             alt="Tracked hand reaching toward the cue ball on a Scratch table"
-            width="1920"
-            height="1280"
-            loading="lazy"
-            decoding="async"
+            width={1920}
+            height={1280}
+            sizes="(max-width: 899px) 92vw, 42vw"
           />
-          <figcaption>Hand tracking</figcaption>
-        </figure>
-        <figure
+          <span class="scratch-caption">Hand tracking</span>
+        </button>
+        <button
           class="scratch-layer scratch-layer-2"
+          type="button"
           data-card="rogue"
-          tabindex="0"
-          role="button"
           aria-haspopup="dialog"
-          aria-label="Open Scratch roguelike upgrades"
+          aria-label="Roguelike upgrades"
         >
-          <img
+          <ResponsivePicture
             src="/scratch/roguelike.jpg"
             alt="Scratch trading card bar with Lucky Seven, Double Trouble, and Golden Hour upgrades"
-            width="1920"
-            height="1280"
-            loading="lazy"
-            decoding="async"
+            width={1920}
+            height={1280}
+            sizes="(max-width: 899px) 92vw, 42vw"
           />
-          <figcaption>Roguelike upgrades</figcaption>
-        </figure>
-        <figure
+          <span class="scratch-caption">Roguelike upgrades</span>
+        </button>
+        <button
           class="scratch-layer scratch-layer-3"
+          type="button"
           data-card="edit"
-          tabindex="0"
-          role="button"
           aria-haspopup="dialog"
-          aria-label="Open Scratch level editing"
+          aria-label="Level editing"
         >
-          <img
+          <ResponsivePicture
             src="/scratch/level-editing.jpg"
             alt="Scratch level editor with a rail, balls, and a tracked hand placing a piece"
-            width="1920"
-            height="1280"
-            loading="lazy"
-            decoding="async"
+            width={1920}
+            height={1280}
+            sizes="(max-width: 899px) 92vw, 42vw"
           />
-          <figcaption>Level editing</figcaption>
-        </figure>
-        <figure
+          <span class="scratch-caption">Level editing</span>
+        </button>
+        <button
           class="scratch-layer scratch-layer-4"
+          type="button"
           data-card="tables"
-          tabindex="0"
-          role="button"
           aria-haspopup="dialog"
-          aria-label="Open Scratch table shapes and menus"
+          aria-label="Table shapes and menus"
         >
-          <img
+          <ResponsivePicture
             src="/scratch/table-shapes.jpg"
             alt="Scratch sandbox menu with table shapes and a three-pocket circular table"
-            width="1920"
-            height="1280"
-            loading="lazy"
-            decoding="async"
+            width={1920}
+            height={1280}
+            sizes="(max-width: 899px) 92vw, 42vw"
           />
-          <figcaption>Table shapes and menus</figcaption>
-        </figure>
+          <span class="scratch-caption">Table shapes and menus</span>
+        </button>
       </div>
     </section>
 
@@ -642,7 +650,7 @@ import "../styles/chrome.css";
   </div>
 
   <script>
-    import "../scripts/motion.ts";
+    import "../scripts/home.ts";
   </script>
 </BaseLayout>
 
@@ -854,9 +862,15 @@ import "../styles/chrome.css";
 
   .hero-layer {
     position: relative;
+    display: block;
     width: 100%;
     height: 100%;
     margin: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    appearance: none;
     overflow: hidden;
     border: 1px solid var(--color-line);
     background: var(--color-ink-soft);
@@ -943,6 +957,7 @@ import "../styles/chrome.css";
     translate: 10% 8%;
   }
 
+  .hero-layer picture,
   .hero-layer img {
     display: block;
     width: 100%;
@@ -950,7 +965,7 @@ import "../styles/chrome.css";
     object-fit: cover;
   }
 
-  .hero-layer figcaption {
+  .hero-layer .hero-caption {
     position: absolute;
     right: 0.7rem;
     bottom: 0.6rem;
@@ -1076,6 +1091,24 @@ import "../styles/chrome.css";
     background: var(--color-ink-soft);
     box-shadow: 0 28px 70px rgb(0 0 0 / 0.48);
     cursor: pointer;
+    transition:
+      left 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+      top 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .preview-float.is-open .preview-float-card {
+    animation: preview-bob 2.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes preview-bob {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-10px);
+    }
   }
 
   .preview-float-card:focus-visible {
@@ -1120,6 +1153,7 @@ import "../styles/chrome.css";
     transform: none;
   }
 
+  .preview-float-body picture,
   .preview-float-body img {
     display: block;
     width: 100%;
@@ -1128,7 +1162,8 @@ import "../styles/chrome.css";
     background: #0d1216;
   }
 
-  .preview-float-body figcaption {
+  .preview-float-body .hero-caption,
+  .preview-float-body .scratch-caption {
     display: none;
   }
 
@@ -1281,6 +1316,7 @@ import "../styles/chrome.css";
   }
 
   .work-still img,
+  .scratch-layer picture,
   .scratch-layer img {
     display: block;
     width: 100%;
@@ -1791,10 +1827,17 @@ import "../styles/chrome.css";
   }
 
   .scratch-layer {
+    display: block;
+    width: 100%;
     margin: 0;
+    padding: 0;
     overflow: hidden;
     border: 1px solid var(--color-line);
     background: rgb(27 35 43 / 0.9);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    appearance: none;
     cursor: pointer;
   }
 
@@ -1803,7 +1846,8 @@ import "../styles/chrome.css";
     outline-offset: 3px;
   }
 
-  .scratch-layer figcaption {
+  .scratch-layer .scratch-caption {
+    display: block;
     padding: 0.7rem 0.9rem 0.85rem;
     font-family: var(--font-display);
     font-size: 1rem;
@@ -2168,9 +2212,11 @@ import "../styles/chrome.css";
     .hero-layer,
     .preview-float-backdrop,
     .preview-float-title,
+    .preview-float-card,
     html.line-reveal [data-line-reveal] {
       transition: none;
       transform: none;
+      animation: none;
     }
 
     .hero-collage.is-spread .hero-layer:not(.is-hovered),

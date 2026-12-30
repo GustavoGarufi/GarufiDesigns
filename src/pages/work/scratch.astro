@@ -1,6 +1,7 @@
 ---
 import InnerLayout from "../../layouts/InnerLayout.astro";
 import ContactBand from "../../components/ContactBand.astro";
+import ResponsivePicture from "../../components/ResponsivePicture.astro";
 import { pageByPath, site } from "../../data/site";
 
 const page = pageByPath("/work/scratch/");
@@ -92,9 +93,9 @@ const page = pageByPath("/work/scratch/");
         data-src="/scratch/logo.jpg"
         data-alt="Scratch logo made from lettered balls on a pool table"
         data-caption="Scratch logo"
-        aria-label="Open Scratch logo"
+        aria-label="Scratch logo"
       >
-        <img src="/scratch/logo.jpg" alt="Scratch logo made from lettered balls on a pool table" width="1920" height="1280" loading="lazy" decoding="async" />
+        <ResponsivePicture src="/scratch/logo.jpg" alt="Scratch logo made from lettered balls on a pool table" width={1920} height={1280} sizes="(max-width: 899px) 88vw, 28vw" />
         <span>Scratch logo</span>
       </button>
       <button
@@ -104,9 +105,9 @@ const page = pageByPath("/work/scratch/");
         data-src="/scratch/hand-tracking.jpg"
         data-alt="Tracked hand reaching toward the cue ball on a Scratch table"
         data-caption="Hand tracking"
-        aria-label="Open Scratch hand tracking"
+        aria-label="Hand tracking"
       >
-        <img src="/scratch/hand-tracking.jpg" alt="Tracked hand reaching toward the cue ball on a Scratch table" width="1920" height="1280" loading="lazy" decoding="async" />
+        <ResponsivePicture src="/scratch/hand-tracking.jpg" alt="Tracked hand reaching toward the cue ball on a Scratch table" width={1920} height={1280} sizes="(max-width: 899px) 88vw, 28vw" />
         <span>Hand tracking</span>
       </button>
       <button
@@ -116,9 +117,9 @@ const page = pageByPath("/work/scratch/");
         data-src="/scratch/jump-shot.jpg"
         data-alt="Scratch jump shot with a tracked hand, cue line, and raised cue ball"
         data-caption="Jump shot"
-        aria-label="Open Scratch jump shot"
+        aria-label="Jump shot"
       >
-        <img src="/scratch/jump-shot.jpg" alt="Scratch jump shot with a tracked hand, cue line, and raised cue ball" width="1920" height="1280" loading="lazy" decoding="async" />
+        <ResponsivePicture src="/scratch/jump-shot.jpg" alt="Scratch jump shot with a tracked hand, cue line, and raised cue ball" width={1920} height={1280} sizes="(max-width: 899px) 88vw, 28vw" />
         <span>Jump shot</span>
       </button>
       <button
@@ -128,9 +129,9 @@ const page = pageByPath("/work/scratch/");
         data-src="/scratch/roguelike.jpg"
         data-alt="Scratch trading card bar with Lucky Seven, Double Trouble, and Golden Hour upgrades"
         data-caption="Roguelike upgrades"
-        aria-label="Open Scratch roguelike upgrades"
+        aria-label="Roguelike upgrades"
       >
-        <img src="/scratch/roguelike.jpg" alt="Scratch trading card bar with Lucky Seven, Double Trouble, and Golden Hour upgrades" width="1920" height="1280" loading="lazy" decoding="async" />
+        <ResponsivePicture src="/scratch/roguelike.jpg" alt="Scratch trading card bar with Lucky Seven, Double Trouble, and Golden Hour upgrades" width={1920} height={1280} sizes="(max-width: 899px) 88vw, 28vw" />
         <span>Roguelike upgrades</span>
       </button>
       <button
@@ -140,9 +141,9 @@ const page = pageByPath("/work/scratch/");
         data-src="/scratch/level-editing.jpg"
         data-alt="Scratch level editor with a rail, balls, and a tracked hand placing a piece"
         data-caption="Level editing"
-        aria-label="Open Scratch level editing"
+        aria-label="Level editing"
       >
-        <img src="/scratch/level-editing.jpg" alt="Scratch level editor with a rail, balls, and a tracked hand placing a piece" width="1920" height="1280" loading="lazy" decoding="async" />
+        <ResponsivePicture src="/scratch/level-editing.jpg" alt="Scratch level editor with a rail, balls, and a tracked hand placing a piece" width={1920} height={1280} sizes="(max-width: 899px) 88vw, 28vw" />
         <span>Level editing</span>
       </button>
       <button
@@ -152,9 +153,9 @@ const page = pageByPath("/work/scratch/");
         data-src="/scratch/table-shapes.jpg"
         data-alt="Scratch sandbox menu with table shapes and a three-pocket circular table"
         data-caption="Table shapes and menus"
-        aria-label="Open Scratch table shapes and menus"
+        aria-label="Table shapes and menus"
       >
-        <img src="/scratch/table-shapes.jpg" alt="Scratch sandbox menu with table shapes and a three-pocket circular table" width="1920" height="1280" loading="lazy" decoding="async" />
+        <ResponsivePicture src="/scratch/table-shapes.jpg" alt="Scratch sandbox menu with table shapes and a three-pocket circular table" width={1920} height={1280} sizes="(max-width: 899px) 88vw, 28vw" />
         <span>Table shapes and menus</span>
       </button>
     </div>
@@ -169,10 +170,10 @@ const page = pageByPath("/work/scratch/");
       <div class="trailer-frame">
         <div class="trailer-stage">
           <div data-trailer-mount></div>
-          <button class="trailer-poster" type="button" data-trailer-poster aria-label="Play Scratch trailer">
+          <button class="trailer-poster" type="button" data-trailer-poster aria-label="Play trailer">
             <img
               src="https://i.ytimg.com/vi/D-BMnLVRW3c/hqdefault.jpg"
-              alt="Scratch trailer poster showing mixed reality pool gameplay"
+              alt=""
               width="480"
               height="360"
             />
@@ -258,8 +259,8 @@ const page = pageByPath("/work/scratch/");
 
 <script>
   import { initScratchGallery } from "../../scripts/scratch-gallery";
-  import { initTrailer } from "../../scripts/trailer";
+  import { bootTrailer } from "../../scripts/boot-trailer";
 
   initScratchGallery();
-  initTrailer();
+  bootTrailer();
 </script>
