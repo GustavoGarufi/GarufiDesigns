@@ -1,0 +1,32 @@
+# Search crawlers may index public pages.
+# Training crawlers are asked not to use this site for model training.
+# Cloudflare may prepend managed Content-Signal rules to this file.
+
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+Sitemap: https://www.garufidesigns.com/sitemap.xml

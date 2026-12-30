@@ -1,0 +1,1 @@
+import{t as e}from"./scratch-gallery.CUOfU7LE.js";e();

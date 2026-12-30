@@ -1,0 +1,48 @@
+# Garufi Designs
+
+> Independent software development studio operated by Gustavo Garufi. Available for freelance projects, ongoing B2B contracts, technical consultancy and remote software engineering roles. This file is an experimental overview for assistants. It does not guarantee search or assistant visibility.
+
+Base URL: https://www.garufidesigns.com/
+
+Garufi Designs is an independent studio. Clients work directly with Gustavo Garufi, founder and software developer.
+
+Gustavo has nearly eight years of commercial software development experience across custom WordPress, PHP, JavaScript, Laravel, Python, REST APIs, business automation and Docker. Primary work is full-stack development, backend services and APIs, business automation and data engineering, and architecture and modernization. Independent Unity, VR and XR development sits alongside that commercial work.
+
+Gustavo has extensive experience working autonomously within distributed international development teams, with availability for remote freelance engagements, ongoing B2B contracts and senior software engineering opportunities.
+
+Public contact: garufides@gmail.com
+LinkedIn: https://www.linkedin.com/in/gustavo-garufi/
+GitHub: https://github.com/GustavoGarufi
+Geography: Based in Malta and Italy, available for remote software development projects worldwide and on-site engagements across the European Union by arrangement.
+
+Scratch is an independent VR billiards game in active development.
+
+XR Radar is a self-hosted software discovery and analytics platform. The source is publicly available. No license file is published. There is no public live service.
+
+Commercial client work is treated as confidential.
+
+## Primary pages
+
+- [Home](https://www.garufidesigns.com/): Studio introduction, selected work, experience and contact. The work section is https://www.garufidesigns.com/#work.
+- [About](https://www.garufidesigns.com/about/): Professional profile for freelance clients and engineering recruitment.
+- [Contact](https://www.garufidesigns.com/contact/): Email, LinkedIn, GitHub, Telegram, WhatsApp and CV.
+- [Services](https://www.garufidesigns.com/services/): Overview of offered development services.
+
+## Services
+
+- [Full-stack development](https://www.garufidesigns.com/services/full-stack-development/): Freelance PHP and Laravel development, custom web applications, REST APIs, administrative dashboards and legacy software modernization.
+- [Business automation](https://www.garufidesigns.com/services/business-automation/): Python automation, permitted web scraping, data collection, API integrations, scheduled processing and reporting.
+- [WordPress development](https://www.garufidesigns.com/services/wordpress-development/): Bespoke WordPress themes, custom plugin development, migrations, API integrations and ongoing maintenance.
+- [VR and XR development](https://www.garufidesigns.com/services/vr-xr-development/): Additional capability: freelance Unity and C# development for Meta Quest, including hand tracking, multiplayer networking, physics-based interactions and VR prototypes.
+
+## Work
+
+- [XR Radar](https://www.garufidesigns.com/work/xr-radar/): Self-hosted discovery and analytics platform for public XR software, with Laravel, a Python collector and PostgreSQL. Screenshots show a self-hosted live catalog.
+- [Scratch](https://www.garufidesigns.com/work/scratch/): Independent Unity/C# VR billiards project with screenshots and trailer.
+
+## Profiles and files
+
+- [LinkedIn](https://www.linkedin.com/in/gustavo-garufi/): Professional profile.
+- [GitHub](https://github.com/GustavoGarufi): Public GitHub profile.
+- [CV](https://www.garufidesigns.com/cv/gustavo-garufi-cv.pdf): Downloadable CV.
+- [Sitemap](https://www.garufidesigns.com/sitemap.xml): Canonical indexable pages.
